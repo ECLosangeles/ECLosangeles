@@ -9,7 +9,7 @@ const MEMBERSHIP_WIDGET_SRC =
 export const metadata: Metadata = {
   title: 'Membership',
   description:
-    'Members vote on board elections, get a say in priorities, and help fund every program ECLA runs. Regular memberships are $60/year, retired memberships $30/year.',
+    'Members vote on board elections, get a say in priorities, and help fund every program ECLA runs. Regular memberships are $120/year, retired memberships $60/year.',
 };
 
 export default function MembershipPage() {

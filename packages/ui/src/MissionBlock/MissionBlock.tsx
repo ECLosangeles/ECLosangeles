@@ -24,7 +24,7 @@ export interface MissionBlockProps {
 const DEFAULT_STATEMENTS: ReadonlyArray<StatementSlide> = [
   {
     eyebrow: 'Our mission',
-    body: 'The Ethiopian Community Los Angeles, ECLA, is an inclusive, nonpolitical, and nonreligious civic organization aiming to address the social, economic, and educational needs of Ethiopian immigrants, and others in similar situations, residing in the Greater Los Angeles area of Southern California. ECLA is committed to promote the history and the cultural heritage of Ethiopia at large.',
+    body: 'The Ethiopian Community Los Angeles, ECLA, is an inclusive, nonpolitical, and nonreligious civic organization aiming to address the social, economic, and educational needs of Ethiopian immigrants, and others in similar situations, residing in the Greater Los Angeles. ECLA is committed to promote the history and the cultural heritage of Ethiopia at large.',
     tagline: 'Inclusive · Nonpolitical · Nonreligious',
   },
   {

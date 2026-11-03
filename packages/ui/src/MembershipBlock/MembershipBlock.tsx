@@ -33,7 +33,7 @@ export function MembershipBlock({
         <div className={styles.grid}>
           <MemberCard
             label="Regular"
-            price="$60"
+            price="$120"
             cadence="per year"
             primary
             joinHref={showJoinCta ? joinHref : undefined}
@@ -41,7 +41,7 @@ export function MembershipBlock({
           />
           <MemberCard
             label="Retired"
-            price="$30"
+            price="$60"
             cadence="per year"
             joinHref={showJoinCta ? joinHref : undefined}
           />
