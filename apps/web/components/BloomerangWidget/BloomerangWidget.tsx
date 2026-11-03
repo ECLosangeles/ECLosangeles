@@ -31,6 +31,23 @@ export function BloomerangWidget({ src, fallbackLabel }: BloomerangWidgetProps) 
     const container = containerRef.current;
     if (!container) return;
 
+    // The widget code inserts its markup after every <script> whose src matches
+    // the widget, once per run of the loader. A loader left over from an earlier
+    // mount (Strict Mode's throwaway mount, or a client-side nav between widget
+    // pages) still runs once Bloomerang is ready and drops a second copy next to
+    // this script. Keep whichever block lands first and remove any that follow.
+    let rendered: Element | null = null;
+    const observer = new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        mutation.addedNodes.forEach((node) => {
+          if (!(node instanceof Element) || node.tagName === 'SCRIPT') return;
+          if (rendered && rendered !== node && rendered.isConnected) node.remove();
+          else rendered = node;
+        });
+      }
+    });
+    observer.observe(container, { childList: true });
+
     const script = document.createElement('script');
     script.src = src;
     script.type = 'text/javascript';
@@ -39,6 +56,7 @@ export function BloomerangWidget({ src, fallbackLabel }: BloomerangWidgetProps) 
     container.appendChild(script);
 
     return () => {
+      observer.disconnect();
       // Each widget type pulls a different, non-interchangeable Bloomerang
       // library (Bloomerang-v2.js for donations, Bloomerang-Memberships.js for
       // memberships), but every loader guards on the same two globals. Left in
