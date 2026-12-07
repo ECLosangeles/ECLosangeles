@@ -17,13 +17,15 @@ const STATS_ID = 'siteStats';
 /** Never cached: a counter read from a cache is a counter that stops moving. */
 export const dynamic = 'force-dynamic';
 
-const UNAVAILABLE = NextResponse.json(
-  { error: 'Visit counting is not configured.' },
-  { status: 503 },
-);
+/**
+ * Built per request: a Response body is a one-shot stream, so a shared
+ * module-level instance would fail on the second unconfigured request.
+ */
+const unavailable = () =>
+  NextResponse.json({ error: 'Visit counting is not configured.' }, { status: 503 });
 
 export async function GET() {
-  if (!writeClient) return UNAVAILABLE;
+  if (!writeClient) return unavailable();
 
   try {
     const visits = await writeClient.fetch<number | null>(
@@ -39,7 +41,7 @@ export async function GET() {
 }
 
 export async function POST() {
-  if (!writeClient) return UNAVAILABLE;
+  if (!writeClient) return unavailable();
 
   try {
     // The document may not exist yet on a fresh dataset. `createIfNotExists`

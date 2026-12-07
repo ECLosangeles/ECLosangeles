@@ -1,65 +1,69 @@
 .card {
-  position: relative;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(239, 219, 178, 0.74)), var(--bg-surface);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  transition:
-    box-shadow var(--duration-base) var(--ease-standard),
-    transform var(--duration-base) var(--ease-standard),
-    border-color var(--duration-base) var(--ease-standard);
-  padding: 24px 22px 22px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  overflow: hidden;
+  text-align: left;
+  text-decoration: none;
   color: var(--fg-1);
+  background: var(--bg-surface);
+  border-radius: 12px;
+  transition:
+    box-shadow var(--duration-base) var(--ease-standard),
+    transform var(--duration-base) var(--ease-standard);
 }
 
 .card:hover {
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--tone) 40%, transparent);
+  color: var(--fg-1);
   text-decoration: none;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
 }
 
-/* The program's tone color, carried typographically instead of by an icon. */
-.rule {
-  display: block;
-  width: 40px;
-  height: 4px;
-  border-radius: var(--radius-pill);
+.media {
+  position: relative;
+  aspect-ratio: 339 / 175;
+  overflow: hidden;
   background: var(--tone);
-  margin-bottom: 4px;
-  transition: width var(--duration-base) var(--ease-standard);
 }
 
-.card:hover .rule {
-  width: 64px;
+.image {
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-standard);
+}
+
+.card:hover .image {
+  transform: scale(1.04);
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 31px 33px;
 }
 
 .title {
-  font-size: 22px;
-  line-height: 29px;
   margin: 0;
+  font-family: var(--font-body);
+  font-size: 22px;
+  line-height: 31px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--fg-1);
 }
 
 .summary {
-  font-size: 14px;
+  margin: 20px 0 0;
+  font-size: 16px;
   line-height: 22px;
-  color: var(--fg-2);
-  margin: 0;
+  font-weight: 500;
+  color: var(--fg-1);
 }
 
-/* Deliberately not the tone color — several tones are too light to carry
-   13px text on the cream card at an accessible contrast. */
 .cta {
   margin-top: auto;
-  padding-top: 6px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--green-700);
+  padding-top: 44px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--red-500);
 }

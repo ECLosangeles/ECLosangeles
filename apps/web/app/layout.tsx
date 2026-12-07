@@ -1,28 +1,28 @@
-import { Fraunces, Inter } from 'next/font/google';
+import { Libre_Caslon_Text, Manrope } from 'next/font/google';
 import localFont from 'next/font/local';
 import type { Metadata } from 'next';
 import { Footer, type HeaderNavItem } from '@eclosangeles/ui';
 import { Suspense } from 'react';
 import { SiteHeader } from '@/components/SiteHeader';
-import { SiteMotifs } from '@/components/SiteMotifs';
 import { VisitCounter } from '@/components/VisitCounter';
 import { VisualEditingBridge } from '@/components/VisualEditingBridge';
-import { getEventGalleries, getPrograms } from '@/lib/content';
+import { CONTACT, getEventGalleries, getPrograms } from '@/lib/content';
 import { FOOTER_COPY, NAV_COPY } from '@/lib/site-copy';
 import { SanityLive } from '@/lib/sanity/live';
 import './globals.css';
 
-const fraunces = Fraunces({
+/** Headings and display copy. The family only ships in 400 and 700. */
+const libreCaslon = Libre_Caslon_Text({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '700'],
   style: ['normal', 'italic'],
   variable: '--font-display',
   display: 'swap',
 });
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-body',
   display: 'swap',
 });
@@ -51,10 +51,19 @@ export const metadata: Metadata = {
  * The nav is partly CMS-driven: adding a program or an event gallery in the
  * Studio puts it in the menu without a code change.
  */
-async function buildNav(): Promise<ReadonlyArray<HeaderNavItem>> {
+async function buildNav(): Promise<{
+  nav: ReadonlyArray<HeaderNavItem>;
+  programLinks: ReadonlyArray<{ label: string; href: string }>;
+}> {
   const [programs, galleries] = await Promise.all([getPrograms(), getEventGalleries()]);
 
-  return [
+  // Shared by the header menu and the footer's Programs column.
+  const programLinks = programs.map((program) => ({
+    label: program.title,
+    href: `/programs/${program.slug}`,
+  }));
+
+  const nav: ReadonlyArray<HeaderNavItem> = [
     {
       key: 'about',
       label: NAV_COPY.about,
@@ -70,10 +79,7 @@ async function buildNav(): Promise<ReadonlyArray<HeaderNavItem>> {
       key: 'programs',
       label: NAV_COPY.programs,
       href: '/programs',
-      children: programs.map((program) => ({
-        label: program.title,
-        href: `/programs/${program.slug}`,
-      })),
+      children: programLinks,
     },
     {
       key: 'events',
@@ -92,26 +98,28 @@ async function buildNav(): Promise<ReadonlyArray<HeaderNavItem>> {
         { label: NAV_COPY.videos, href: '/events/videos' },
       ],
     },
-    { key: 'donate', label: NAV_COPY.donate, href: '/donate' },
-    { key: 'membership', label: NAV_COPY.membership, href: '/membership' },
-    { key: 'volunteer', label: NAV_COPY.volunteer, href: '/volunteer' },
+    { key: 'donate', label: NAV_COPY.donate, href: '/donate', cta: true },
+    { key: 'membership', label: NAV_COPY.membership, href: '/membership', cta: true },
+    { key: 'volunteer', label: NAV_COPY.volunteer, href: '/volunteer', cta: true },
   ];
+
+  return { nav, programLinks };
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const nav = await buildNav();
+  const { nav, programLinks } = await buildNav();
 
   return (
-    <html lang="en" className={`${fraunces.variable} ${inter.variable} ${amharicFont.variable}`}>
+    <html
+      lang="en"
+      className={`${libreCaslon.variable} ${manrope.variable} ${amharicFont.variable}`}
+    >
       <body>
         <SiteHeader nav={nav} homeHref="/" />
-        {/* The motif layer is positioned against this wrapper, so it spans the
-            whole page rather than the viewport and scrolls with the content. */}
-        <div className="pageShell">
-          <SiteMotifs />
-          {children}
-        </div>
+        {children}
         <Footer
+          contact={CONTACT}
+          programLinks={programLinks}
           welcomeText={`እንኳን ደና መጣችሁ · ${FOOTER_COPY.welcome}`}
           rightsTagline={FOOTER_COPY.rights}
           meta={<VisitCounter />}

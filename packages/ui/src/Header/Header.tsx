@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { LOGO_SRC } from '../brand';
+import { LOGO_HEIGHT, LOGO_SRC, LOGO_WIDTH } from '../brand';
 import styles from './Header.module.css';
 
 export type NavKey =
@@ -28,6 +28,8 @@ export interface HeaderNavItem {
   href: string;
   /** Sub-pages shown in a dropdown under this item */
   children?: ReadonlyArray<HeaderNavChild>;
+  /** Render as an outlined pill on the right of the bar rather than a menu link */
+  cta?: boolean;
 }
 
 export interface HeaderProps {
@@ -218,6 +220,9 @@ export function Header({
   homeHref = '/',
   brandLabel = 'ECLA — home',
 }: HeaderProps) {
+  const menuItems = nav.filter((item) => !item.cta);
+  const ctaItems = nav.filter((item) => item.cta);
+
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
@@ -227,8 +232,8 @@ export function Header({
               it is above the fold on every page. */}
           <Image
             src={LOGO_SRC}
-            width={92}
-            height={36}
+            width={LOGO_WIDTH}
+            height={LOGO_HEIGHT}
             alt=""
             aria-hidden="true"
             priority
@@ -236,7 +241,7 @@ export function Header({
           />
         </Link>
         <nav className={styles.nav} aria-label="Primary">
-          {nav.map((item) =>
+          {menuItems.map((item) =>
             item.children && item.children.length > 0 ? (
               <NavDropdown
                 key={item.key}
@@ -256,7 +261,21 @@ export function Header({
             ),
           )}
         </nav>
-        {actions && <div className={styles.right}>{actions}</div>}
+        {(ctaItems.length > 0 || actions) && (
+          <div className={styles.right}>
+            {ctaItems.map((item) => (
+              <Link
+                key={item.key}
+                href={item.href}
+                className={`${styles.ctaLink} ${active === item.key ? styles.ctaLinkActive : ''}`}
+                aria-current={active === item.key ? 'page' : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
+            {actions}
+          </div>
+        )}
         <button
           type="button"
           className={`${styles.menuButton} ${mobileNavOpen ? styles.menuButtonOpen : ''}`}

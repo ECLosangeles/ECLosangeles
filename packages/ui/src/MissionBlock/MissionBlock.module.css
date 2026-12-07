@@ -1,17 +1,14 @@
 .section {
-  padding: var(--space-9) var(--space-6);
-  background: var(--bg-inverse);
   position: relative;
-}
-
-.strip {
-  position: absolute;
-  top: 0;
-  left: 0;
+  overflow: hidden;
+  padding: 190px var(--space-6) 160px;
+  background: var(--bg-inverse);
 }
 
 .inner {
-  max-width: 880px;
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
   margin: 0 auto;
   text-align: center;
 }
@@ -41,88 +38,112 @@
 
 .statement {
   font-family: var(--font-display);
-  font-style: italic;
-  font-size: 32px;
-  line-height: 46px;
+  font-size: 40px;
+  line-height: 49px;
   font-weight: 400;
-  color: var(--earth-50);
-  margin: 20px 0 16px;
+  color: var(--white);
+  margin: 22px 0 54px;
   text-wrap: balance;
 }
 
-@media (max-width: 880px) {
-  .statement {
-    font-size: 24px;
-    line-height: 34px;
-  }
-}
-
 .tagline {
-  font-size: 16px;
-  color: var(--fg-on-inverse-2);
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 600;
+  color: var(--earth-400);
   margin: 0;
-}
-
-.controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-4);
-  margin-top: var(--space-6);
-}
-
-.arrow {
-  width: 40px;
-  height: 40px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  border: 1px solid rgba(239, 219, 178, 0.26);
-  background: rgba(239, 219, 178, 0.1);
-  color: var(--earth-50);
-  font-size: 24px;
-  line-height: 1;
-  cursor: pointer;
-  transition:
-    background var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard),
-    transform var(--duration-fast) var(--ease-standard);
-}
-
-.arrow:hover {
-  background: rgba(239, 219, 178, 0.2);
-  border-color: rgba(239, 219, 178, 0.42);
-  transform: translateY(-1px);
 }
 
 .dots {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 17px;
+  margin-top: 84px;
 }
 
+/* A 15px dot inside a 24px hit area. */
 .dot {
-  width: 10px;
-  height: 10px;
+  width: 24px;
+  height: 24px;
   padding: 0;
+  border: 0;
   border-radius: 50%;
-  border: 1px solid rgba(239, 219, 178, 0.42);
-  background: transparent;
+  background: radial-gradient(circle, #6a5f4b 7px, transparent 7.5px);
   cursor: pointer;
-  transition:
-    background var(--duration-fast) var(--ease-standard),
-    transform var(--duration-fast) var(--ease-standard);
+  transition: transform var(--duration-fast) var(--ease-standard);
 }
 
 .dot:hover {
-  background: rgba(239, 219, 178, 0.4);
+  transform: scale(1.15);
 }
 
 .dotActive {
-  background: var(--saffron-300);
-  border-color: var(--saffron-300);
-  transform: scale(1.15);
+  background: radial-gradient(circle, var(--saffron-400) 7px, transparent 7.5px);
+}
+
+/* Positions are fractions of the design's 1728 × 893 band, so the motifs keep
+   their places as the band narrows. */
+.motif {
+  position: absolute;
+  pointer-events: none;
+  height: auto;
+}
+
+.motifShield {
+  left: 10.6%;
+  top: 157px;
+  width: 131px;
+}
+
+.motifFlower {
+  left: 89.9%;
+  top: 77px;
+  width: 143px;
+}
+
+.motifHouse {
+  left: -0.9%;
+  top: 543px;
+  width: 139px;
+}
+
+.motifMasengo {
+  left: 85%;
+  top: 660px;
+  width: 128px;
+}
+
+@media (max-width: 1180px) {
+  .statement {
+    font-size: 32px;
+    line-height: 42px;
+  }
+
+  .motif {
+    opacity: 0.5;
+    transform: scale(0.7);
+  }
+}
+
+@media (max-width: 880px) {
+  .section {
+    padding: var(--space-9) var(--space-5);
+  }
+
+  .statement {
+    font-size: 26px;
+    line-height: 36px;
+    margin-bottom: var(--space-6);
+  }
+
+  .dots {
+    margin-top: var(--space-7);
+  }
+
+  .motif {
+    display: none;
+  }
 }
 
 .srOnly {

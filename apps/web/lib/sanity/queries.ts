@@ -75,6 +75,9 @@ export const PROGRAMS_QUERY = defineQuery(`
     order,
     tone,
     summary,
+    // The raw image (asset reference, crop and hotspot) rather than a URL, so
+    // the card can ask the CDN for a crop centred on the editor's hotspot.
+    image{alt, asset, crop, hotspot},
     body,
     helpsWith,
     whatToBring,
@@ -90,6 +93,7 @@ export const PROGRAM_QUERY = defineQuery(`
     title,
     tone,
     summary,
+    image{alt, asset, crop, hotspot},
     body,
     helpsWith,
     whatToBring,

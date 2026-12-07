@@ -1,6 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+// Direct path, not '@/lib/content': this is a client component, and the index
+// also re-exports the server-only Sanity loaders.
+import { CONTACT } from '@/lib/content/contact';
 import styles from './BloomerangWidget.module.css';
 
 type BloomerangWidgetProps = {
@@ -77,8 +80,7 @@ export function BloomerangWidget({ src, fallbackLabel }: BloomerangWidgetProps) 
       {failed && (
         <p className={styles.error}>
           {fallbackLabel} Please refresh, or email{' '}
-          <a href="mailto:info@eclosangeles.org">info@eclosangeles.org</a> and we&apos;ll help you
-          directly.
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> and we&apos;ll help you directly.
         </p>
       )}
     </div>

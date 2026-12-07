@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import { Eyebrow, PlaceholderBanner } from '@eclosangeles/ui';
+import { CONTACT } from '@/lib/content';
 import { ContactForm } from './ContactForm';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description:
-    'Get in touch with ECLA — by email, phone, or in person at 8911 S Western Ave, Los Angeles.',
+  description: `Get in touch with ECLA — by email, phone, or in person at ${CONTACT.street}, Los Angeles.`,
 };
 
 export default function ContactPage() {
@@ -27,17 +27,17 @@ export default function ContactPage() {
             <h2 className={styles.asideTitle}>By phone &amp; email</h2>
             <p className={styles.asideRow}>
               <span className={styles.asideLabel}>Phone</span>
-              <a href="tel:+13235089960">(323) 508-9960</a>
+              <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
             </p>
             <p className={styles.asideRow}>
               <span className={styles.asideLabel}>Email</span>
-              <a href="mailto:info@eclosangeles.org">info@eclosangeles.org</a>
+              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
             </p>
             <h2 className={`${styles.asideTitle} ${styles.asideTitleSpaced}`}>In person</h2>
             <p className={styles.asideAddress}>
-              8911 S Western Ave
+              {CONTACT.street}
               <br />
-              Los Angeles, CA 90047
+              {CONTACT.cityStateZip}
             </p>
             <p className={styles.asideNote}>
               Walk-in immigration clinic: Tuesdays, 10 AM – 2 PM. Other programs by appointment.

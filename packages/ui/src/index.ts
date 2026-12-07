@@ -14,6 +14,7 @@ export * from './MissionBlock';
 export * from './ProgramCard';
 export * from './ProgramGrid';
 export * from './ValuesBlock';
+export * from './ValuesStrip';
 export * from './OriginStory';
 export * from './EventsRail';
 export * from './KnowYourRights';

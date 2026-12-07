@@ -9,8 +9,16 @@ export type ButtonVariant =
   | 'secondary'
   | 'ghost'
   | 'onDark'
-  | 'gold'
-  | 'goldOutline';
+  /** Eerie Black pill */
+  | 'dark'
+  /** Orange Peel pill */
+  | 'orange'
+  /** Lion (gold) pill */
+  | 'lion'
+  /** Hairline pill in the current ink — for light surfaces */
+  | 'outline'
+  /** Hairline pill in Wheat — for dark surfaces */
+  | 'outlineLight';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'className'> {

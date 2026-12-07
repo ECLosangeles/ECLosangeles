@@ -42,14 +42,9 @@ export function EventsRail({
       <div className={styles.inner}>
         {showHeader && (
           <header className={styles.header}>
-            <div className={styles.copy}>
-              <Eyebrow>{eyebrow}</Eyebrow>
-              <h2 className={styles.title}>{title}</h2>
-              <p className={styles.description}>{description}</p>
-            </div>
-            <Link href={allEventsHref} className={styles.allEvents}>
-              {allEventsLabel}
-            </Link>
+            <Eyebrow>{eyebrow}</Eyebrow>
+            <h2 className={styles.title}>{title}</h2>
+            <p className={styles.description}>{description}</p>
           </header>
         )}
         <div className={styles.grid}>
@@ -103,6 +98,15 @@ export function EventsRail({
                 </article>
               ))}
         </div>
+        {/* Off when the header is: that is the events page itself, and the
+            button would only link back to it. */}
+        {showHeader && (
+          <div className={styles.footer}>
+            <Link href={allEventsHref} className={styles.allEvents}>
+              {allEventsLabel}
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

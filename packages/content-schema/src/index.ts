@@ -27,6 +27,10 @@ export interface Program {
   tone: ProgramTone;
   /** Short description shown on cards (1–2 sentences) */
   summary: string;
+  /** Photo across the top of the program's card */
+  imageSrc?: string;
+  /** Alt text for that photo; empty or absent means decorative */
+  imageAlt?: string;
   /** Long-form body for the detail page (markdown / rich text) */
   body?: string;
   /** Walk-in clinic info — present on Immigration; null for programs without a clinic */
@@ -115,6 +119,8 @@ export interface Value {
   name: string;
   /** 1-sentence description */
   description: string;
+  /** Illustrated disc shown above the value's name */
+  iconSrc?: string;
 }
 
 export interface PageContent {

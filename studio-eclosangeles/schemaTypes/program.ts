@@ -65,6 +65,23 @@ export const program = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'image',
+      title: 'Card Photo',
+      type: 'image',
+      description:
+        'The photo across the top of the program card. Shown as a wide strip, so set the hotspot on the part that must stay in frame. Leave empty to keep the built-in photo (or a plain colour band for a new program).',
+      options: {hotspot: true},
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alt Text',
+          type: 'string',
+          description:
+            'Describe the photo for screen readers. Leave empty if it is purely decorative.',
+        }),
+      ],
+    }),
+    defineField({
       name: 'body',
       title: 'Introduction',
       type: 'text',

@@ -1,8 +1,8 @@
 'use client';
 
+import Image from 'next/image';
 import { useCallback, useEffect, useState } from 'react';
 import { Eyebrow } from '../Eyebrow';
-import { TibebStrip } from '../TibebStrip';
 import styles from './MissionBlock.module.css';
 
 export interface StatementSlide {
@@ -14,31 +14,25 @@ export interface StatementSlide {
 }
 
 export interface MissionBlockProps {
-  /** Statements to rotate through; defaults to ECLA's mission and vision */
-  statements?: ReadonlyArray<StatementSlide>;
+  /**
+   * Statements to rotate through — ECLA's mission and vision, from the CMS.
+   * Deliberately no built-in fallback text: a hardcoded copy here would be one
+   * more place for the official wording to drift.
+   */
+  statements: ReadonlyArray<StatementSlide>;
   /** Milliseconds each slide is shown before advancing. 0 disables auto-advance. */
   interval?: number;
 }
 
-/** ECLA's official statements, reproduced word for word. Do not paraphrase. */
-const DEFAULT_STATEMENTS: ReadonlyArray<StatementSlide> = [
-  {
-    eyebrow: 'Our mission',
-    body: 'The Ethiopian Community Los Angeles, ECLA, is an inclusive, nonpolitical, and nonreligious civic organization aiming to address the social, economic, and educational needs of Ethiopian immigrants, and others in similar situations, residing in the Greater Los Angeles. ECLA is committed to promote the history and the cultural heritage of Ethiopia at large.',
-    tagline: 'Inclusive · Nonpolitical · Nonreligious',
-  },
-  {
-    eyebrow: 'Our vision',
-    body: 'Our vision is to see Ethiopians in Los Angeles and its surroundings be fully integrated, united, equally addressed, and benefitted from the socio-economic and educational opportunities available in the country while advancing their culture, history and heritage.',
-    tagline: 'Integrated · United · Equally addressed',
-  },
-];
+/** The four cultural motifs framing the band, placed as in the design. */
+const MOTIFS = [
+  { src: '/brand/home/motif-shield.svg', width: 131, height: 131, className: styles.motifShield },
+  { src: '/brand/home/motif-flower.svg', width: 143, height: 143, className: styles.motifFlower },
+  { src: '/brand/home/motif-house.svg', width: 139, height: 134, className: styles.motifHouse },
+  { src: '/brand/home/motif-masengo.svg', width: 128, height: 143, className: styles.motifMasengo },
+] as const;
 
-export function MissionBlock({
-  statements = DEFAULT_STATEMENTS,
-  interval = 9000,
-}: MissionBlockProps) {
-  const slides = statements.length > 0 ? statements : DEFAULT_STATEMENTS;
+export function MissionBlock({ statements: slides, interval = 9000 }: MissionBlockProps) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -62,6 +56,9 @@ export function MissionBlock({
 
   const activeLabel = slides[index]?.eyebrow;
 
+  // Nothing published in the CMS: render no section rather than an empty band.
+  if (slides.length === 0) return null;
+
   return (
     <section
       className={styles.section}
@@ -72,7 +69,17 @@ export function MissionBlock({
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
     >
-      <TibebStrip height={6} className={styles.strip} />
+      {MOTIFS.map((motif) => (
+        <Image
+          key={motif.src}
+          src={motif.src}
+          width={motif.width}
+          height={motif.height}
+          alt=""
+          aria-hidden="true"
+          className={`${styles.motif} ${motif.className}`}
+        />
+      ))}
       <div className={styles.inner}>
         <div className={styles.stack}>
           {slides.map((slide, slideIndex) => (
@@ -81,7 +88,7 @@ export function MissionBlock({
               className={`${styles.slide} ${slideIndex === index ? styles.slideActive : ''}`}
               aria-hidden={slideIndex === index ? undefined : true}
             >
-              <Eyebrow color="var(--saffron-300)">{slide.eyebrow}</Eyebrow>
+              <Eyebrow color="var(--saffron-400)">{slide.eyebrow}</Eyebrow>
               <p className={styles.statement}>{slide.body}</p>
               {slide.tagline && <p className={styles.tagline}>{slide.tagline}</p>}
             </div>
@@ -89,35 +96,17 @@ export function MissionBlock({
         </div>
 
         {slides.length > 1 && (
-          <div className={styles.controls}>
-            <button
-              type="button"
-              className={styles.arrow}
-              onClick={() => goTo(index - 1)}
-              aria-label="Previous statement"
-            >
-              <span aria-hidden="true">‹</span>
-            </button>
-            <div className={styles.dots}>
-              {slides.map((slide, slideIndex) => (
-                <button
-                  key={slide.eyebrow}
-                  type="button"
-                  className={`${styles.dot} ${slideIndex === index ? styles.dotActive : ''}`}
-                  onClick={() => goTo(slideIndex)}
-                  aria-label={`Show ${slide.eyebrow}`}
-                  aria-current={slideIndex === index ? 'true' : undefined}
-                />
-              ))}
-            </div>
-            <button
-              type="button"
-              className={styles.arrow}
-              onClick={() => goTo(index + 1)}
-              aria-label="Next statement"
-            >
-              <span aria-hidden="true">›</span>
-            </button>
+          <div className={styles.dots}>
+            {slides.map((slide, slideIndex) => (
+              <button
+                key={slide.eyebrow}
+                type="button"
+                className={`${styles.dot} ${slideIndex === index ? styles.dotActive : ''}`}
+                onClick={() => goTo(slideIndex)}
+                aria-label={`Show ${slide.eyebrow}`}
+                aria-current={slideIndex === index ? 'true' : undefined}
+              />
+            ))}
           </div>
         )}
       </div>

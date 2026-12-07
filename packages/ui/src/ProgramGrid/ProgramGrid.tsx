@@ -7,16 +7,17 @@ import styles from './ProgramGrid.module.css';
 export interface ProgramGridProps {
   programs: ReadonlyArray<Program>;
   title?: string;
+  /** Optional label above the title — the home page design runs without one */
   eyebrow?: string;
-  /** Show the "See all programs" link in the header */
+  /** Show the "All Programs" link in the header */
   showSeeAll?: boolean;
   linkPrefix?: string;
 }
 
 export function ProgramGrid({
   programs,
-  title = 'Programs that meet you where you are.',
-  eyebrow = 'What we do',
+  title = 'Programs',
+  eyebrow,
   showSeeAll = true,
   linkPrefix = '',
 }: ProgramGridProps) {
@@ -25,12 +26,12 @@ export function ProgramGrid({
       <div className={styles.inner}>
         <header className={styles.header}>
           <div>
-            <Eyebrow>{eyebrow}</Eyebrow>
+            {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
             <h2 className={styles.title}>{title}</h2>
           </div>
           {showSeeAll && (
             <Link href={`${linkPrefix}/programs`} className={styles.seeAll}>
-              See all programs →
+              All Programs <span aria-hidden="true">›</span>
             </Link>
           )}
         </header>

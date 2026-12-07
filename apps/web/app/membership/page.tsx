@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Eyebrow, MembershipBlock } from '@eclosangeles/ui';
 import { BloomerangWidget } from '@/components/BloomerangWidget';
+import { MEMBERSHIP_CARDS, membershipDuesSentence } from '@/lib/content';
 import styles from './page.module.css';
 
 const MEMBERSHIP_WIDGET_SRC =
@@ -8,8 +9,7 @@ const MEMBERSHIP_WIDGET_SRC =
 
 export const metadata: Metadata = {
   title: 'Membership',
-  description:
-    'Members vote on board elections, get a say in priorities, and help fund every program ECLA runs. Regular memberships are $120/year, retired memberships $60/year.',
+  description: `Members vote on board elections, get a say in priorities, and help fund every program ECLA runs. ${membershipDuesSentence()}`,
 };
 
 export default function MembershipPage() {
@@ -31,7 +31,7 @@ export default function MembershipPage() {
       </main>
       {/* The signup form is right above, so these cards are a price summary
           rather than another call to action. */}
-      <MembershipBlock showJoinCta={false} showRecommendedTag={false} />
+      <MembershipBlock tiers={MEMBERSHIP_CARDS} showJoinCta={false} showRecommendedTag={false} />
     </>
   );
 }
