@@ -1,0 +1,54 @@
+.strip {
+  overflow: hidden;
+  background: var(--bg-inverse);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 120s linear infinite;
+}
+
+.strip:hover .track {
+  animation-play-state: paused;
+}
+
+.list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--earth-400);
+  white-space: nowrap;
+}
+
+/* The dot that follows every name — including the last, so the loop joins up. */
+.item::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin: 0 26px;
+  border-radius: 50%;
+  background: var(--earth-400);
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Eyebrow, OriginStory, ValuesBlock } from '@eclosangeles/ui';
-import { MISSION_STATEMENT, TIMELINE, VALUES, VISION_STATEMENT } from '@/lib/content';
+import { CONTACT, TIMELINE, getAboutContent } from '@/lib/content';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
@@ -9,7 +9,11 @@ export const metadata: Metadata = {
     'ECLA is a 501(c)(3) civic nonprofit founded in 2019 by an eleven-member volunteer board, serving Ethiopian families across Greater Los Angeles.',
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  // Same CMS fields the home page shows, so the official statements and the
+  // values can only ever be edited in one place.
+  const { mission, vision, values } = await getAboutContent();
+
   return (
     <>
       <main className={styles.main}>
@@ -19,24 +23,29 @@ export default function AboutPage() {
             Eleven volunteers. One town hall. A community that needed a neighbor.
           </h1>
           <p className={styles.lead}>
-            ECLA — the Ethiopian Community of Los Angeles — is a 501(c)(3) civic nonprofit at 8911 S
-            Western Ave. We&apos;re inclusive, nonpolitical, and nonreligious. We work across four
-            program areas, run entirely by member volunteers, and we answer to the people we serve.
+            ECLA — the Ethiopian Community of Los Angeles — is a 501(c)(3) civic nonprofit at{' '}
+            {CONTACT.street}. We&apos;re inclusive, nonpolitical, and nonreligious. We work across
+            four program areas, run entirely by member volunteers, and we answer to the people we
+            serve.
           </p>
         </div>
         <div className={styles.statements}>
-          <section className={styles.statement}>
-            <Eyebrow>Mission statement</Eyebrow>
-            <p className={styles.statementBody}>{MISSION_STATEMENT}</p>
-          </section>
-          <section className={styles.statement}>
-            <Eyebrow>Vision</Eyebrow>
-            <p className={styles.statementBody}>{VISION_STATEMENT}</p>
-          </section>
+          {mission && (
+            <section className={styles.statement}>
+              <Eyebrow>Mission statement</Eyebrow>
+              <p className={styles.statementBody}>{mission}</p>
+            </section>
+          )}
+          {vision && (
+            <section className={styles.statement}>
+              <Eyebrow>Vision</Eyebrow>
+              <p className={styles.statementBody}>{vision}</p>
+            </section>
+          )}
         </div>
       </main>
       <OriginStory timeline={TIMELINE} />
-      <ValuesBlock values={VALUES} />
+      <ValuesBlock values={values.items} eyebrow={values.eyebrow} title={values.title} />
     </>
   );
 }

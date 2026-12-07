@@ -96,17 +96,38 @@ function toStatements(page: CmsHomePage): HomePageContent['statements'] {
   ].filter((statement) => statement.body !== '');
 }
 
+/**
+ * The illustrated disc for each value, by its position in the list of eight.
+ * Theme artwork, kept in the repo rather than the CMS.
+ */
+const VALUE_ICONS: ReadonlyArray<string> = [
+  '/brand/values-icons/01-inclusiveness.svg',
+  '/brand/values-icons/02-diversity.svg',
+  '/brand/values-icons/03-transparency.svg',
+  '/brand/values-icons/04-accountability.svg',
+  '/brand/values-icons/05-intergenerational-interaction.svg',
+  '/brand/values-icons/06-community-responsiveness.svg',
+  '/brand/values-icons/07-servant-leadership.svg',
+  '/brand/values-icons/08-teamwork.svg',
+];
+
 function toValues(page: CmsHomePage): ReadonlyArray<Value> {
   const items = page.values?.items ?? [];
 
   return items
     .filter((item) => item.name)
-    .map((item, index) => ({
-      // `order` drives the 01..08 numbering; fall back to document order.
-      order: item.order ?? index + 1,
-      name: str(item.name),
-      description: str(item.description),
-    }));
+    .map((item, index) => {
+      // `order` sets the value's place in the list; fall back to document order.
+      const order = item.order ?? index + 1;
+      const iconSrc = VALUE_ICONS[order - 1];
+
+      return {
+        order,
+        name: str(item.name),
+        description: str(item.description),
+        ...(iconSrc ? { iconSrc } : {}),
+      };
+    });
 }
 
 function toFlyers(page: CmsHomePage): HomePageContent['events']['flyers'] {
@@ -194,6 +215,39 @@ export async function getHomePageContent(): Promise<HomePageContent> {
   }
 
   return toHomePageContent(data, programs);
+}
+
+export interface AboutContent {
+  mission: string;
+  vision: string;
+  values: HomePageContent['values'];
+}
+
+/**
+ * The mission, vision and values for /about.
+ *
+ * Read from the home page document on purpose: these are ECLA's official
+ * statements, and keeping one copy in the CMS is what stops the two pages
+ * drifting apart. Edit them under Home Page in the Studio.
+ */
+export async function getAboutContent(): Promise<AboutContent> {
+  const { data } = await sanityFetch({ query: HOME_PAGE_QUERY });
+
+  if (!data) {
+    throw new Error(
+      'No "homePage" document found in Sanity. Run `npm run migrate:homepage` in studio-eclosangeles.',
+    );
+  }
+
+  return {
+    mission: str(data.mission?.statement),
+    vision: str(data.visionStatement?.statement),
+    values: {
+      eyebrow: str(data.values?.eyebrow),
+      title: str(data.values?.title),
+      items: toValues(data),
+    },
+  };
 }
 
 /** The programs section heading plus its cards, for the /programs index. */

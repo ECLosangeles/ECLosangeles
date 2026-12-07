@@ -17,15 +17,24 @@ describe('ValuesBlock', () => {
     expect(screen.getByText('Many voices.')).toBeInTheDocument();
   });
 
-  it('zero-pads the order number', () => {
-    render(<ValuesBlock values={VALUES} />);
-    expect(screen.getByText('01')).toBeInTheDocument();
-    expect(screen.getByText('02')).toBeInTheDocument();
-  });
-
-  it('renders no images — the cards are text-only', () => {
+  it('renders no image for a value without an icon', () => {
     const { container } = render(<ValuesBlock values={VALUES} />);
     expect(container.querySelector('img')).toBeNull();
+  });
+
+  it('shows a value icon as decoration, leaving the name to carry the meaning', () => {
+    const { container } = render(
+      <ValuesBlock values={[{ ...VALUES[0]!, iconSrc: '/brand/values-icons/01.svg' }]} />,
+    );
+    const icon = container.querySelector('img');
+    expect(icon).not.toBeNull();
+    expect(icon).toHaveAttribute('alt', '');
+    expect(screen.getByRole('heading', { name: 'Inclusiveness', level: 3 })).toBeInTheDocument();
+  });
+
+  it('shows no eyebrow unless one is given', () => {
+    render(<ValuesBlock values={VALUES} title="Eight values" />);
+    expect(screen.queryByText('What we stand for')).toBeNull();
   });
 
   it('honors custom eyebrow and title', () => {

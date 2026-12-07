@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import type { Program } from '@eclosangeles/content-schema';
@@ -14,13 +15,14 @@ const TONE_VAR: Record<Program['tone'], string> = {
 };
 
 export interface ProgramCardProps {
-  program: Pick<Program, 'slug' | 'title' | 'tone' | 'summary'>;
+  program: Pick<Program, 'slug' | 'title' | 'tone' | 'summary' | 'imageSrc' | 'imageAlt'>;
   linkPrefix?: string;
 }
 
 /**
- * Text-only program card. Each program is identified by its tone color, carried
- * by the rule above the title rather than by an icon.
+ * Program card: a photo across the top, then the title, summary and link. A
+ * program without a photo gets a band in its tone colour in the photo's place,
+ * so every card in a row keeps the same shape.
  */
 export function ProgramCard({ program, linkPrefix = '' }: ProgramCardProps) {
   return (
@@ -29,10 +31,24 @@ export function ProgramCard({ program, linkPrefix = '' }: ProgramCardProps) {
       className={styles.card}
       style={{ '--tone': TONE_VAR[program.tone] } as CSSProperties}
     >
-      <span className={styles.rule} aria-hidden="true" />
-      <h3 className={styles.title}>{program.title}</h3>
-      <p className={styles.summary}>{program.summary}</p>
-      <span className={styles.cta}>Learn more →</span>
+      <div className={styles.media}>
+        {program.imageSrc && (
+          <Image
+            src={program.imageSrc}
+            alt={program.imageAlt ?? ''}
+            fill
+            sizes="(max-width: 600px) 100vw, (max-width: 1024px) 50vw, 340px"
+            className={styles.image}
+          />
+        )}
+      </div>
+      <div className={styles.body}>
+        <h3 className={styles.title}>{program.title}</h3>
+        <p className={styles.summary}>{program.summary}</p>
+        <span className={styles.cta}>
+          Learn More <span aria-hidden="true">›</span>
+        </span>
+      </div>
     </Link>
   );
 }

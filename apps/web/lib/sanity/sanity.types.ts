@@ -133,6 +133,14 @@ export type Program = {
     | 'red-500'
     | 'earth-700';
   summary?: string;
+  image?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: 'image';
+  };
   body?: string;
   helpsWith?: Array<string>;
   whatToBring?: string;
@@ -494,7 +502,7 @@ export type HOME_PAGE_QUERY_RESULT = {
 
 // Source: ../apps/web/lib/sanity/queries.ts
 // Variable: PROGRAMS_QUERY
-// Query: *[_type == "program" && defined(slug.current)] | order(order asc){    "slug": slug.current,    title,    order,    tone,    summary,    body,    helpsWith,    whatToBring,    walkInClinic{schedule, address},    videos[]{title, url}  }
+// Query: *[_type == "program" && defined(slug.current)] | order(order asc){    "slug": slug.current,    title,    order,    tone,    summary,    // The raw image (asset reference, crop and hotspot) rather than a URL, so    // the card can ask the CDN for a crop centred on the editor's hotspot.    image{alt, asset, crop, hotspot},    body,    helpsWith,    whatToBring,    walkInClinic{schedule, address},    videos[]{title, url}  }
 export type PROGRAMS_QUERY_RESULT = Array<{
   slug: string | null;
   title: string | null;
@@ -509,6 +517,12 @@ export type PROGRAMS_QUERY_RESULT = Array<{
     | 'saffron-500'
     | null;
   summary: string | null;
+  image: {
+    alt: string | null;
+    asset: SanityImageAssetReference | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+  } | null;
   body: string | null;
   helpsWith: Array<string> | null;
   whatToBring: string | null;
@@ -524,7 +538,7 @@ export type PROGRAMS_QUERY_RESULT = Array<{
 
 // Source: ../apps/web/lib/sanity/queries.ts
 // Variable: PROGRAM_QUERY
-// Query: *[_type == "program" && slug.current == $slug][0]{    "slug": slug.current,    title,    tone,    summary,    body,    helpsWith,    whatToBring,    walkInClinic{schedule, address},    videos[]{title, url}  }
+// Query: *[_type == "program" && slug.current == $slug][0]{    "slug": slug.current,    title,    tone,    summary,    image{alt, asset, crop, hotspot},    body,    helpsWith,    whatToBring,    walkInClinic{schedule, address},    videos[]{title, url}  }
 export type PROGRAM_QUERY_RESULT = {
   slug: string | null;
   title: string | null;
@@ -538,6 +552,12 @@ export type PROGRAM_QUERY_RESULT = {
     | 'saffron-500'
     | null;
   summary: string | null;
+  image: {
+    alt: string | null;
+    asset: SanityImageAssetReference | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+  } | null;
   body: string | null;
   helpsWith: Array<string> | null;
   whatToBring: string | null;

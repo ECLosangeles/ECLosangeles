@@ -1,18 +1,26 @@
+/* Pill buttons, as drawn in the Option 2 design: Manrope bold, fully rounded. */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   font-family: var(--font-body);
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.2;
   cursor: pointer;
-  border: none;
-  border-radius: var(--radius-sm);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
   transition:
     background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
     transform var(--duration-fast) var(--ease-standard);
   text-decoration: none;
   white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
 }
 
 .button:active {
@@ -26,22 +34,22 @@
 
 /* Sizes */
 .sm {
-  font-size: 13px;
-  padding: 8px 14px;
+  font-size: 14px;
+  padding: 8px 16px;
 }
 .md {
-  font-size: 15px;
+  font-size: 16px;
   padding: 12px 22px;
 }
 .lg {
-  font-size: 17px;
-  padding: 16px 28px;
+  font-size: 18px;
+  padding: 16px 26px;
 }
 
 /* Variants */
 .primary {
   background: var(--primary-bg);
-  color: var(--primary-fg);
+  color: var(--white);
 }
 .primary:hover:not(:disabled) {
   background: var(--primary-bg-hover);
@@ -58,7 +66,7 @@
 .secondary {
   background: var(--secondary-bg);
   color: var(--secondary-fg);
-  border: 1.5px solid var(--secondary-border);
+  border-color: var(--secondary-border);
 }
 .secondary:hover:not(:disabled) {
   background: var(--secondary-bg-hover);
@@ -74,31 +82,52 @@
 
 .onDark {
   background: var(--earth-50);
-  color: var(--green-700);
+  color: var(--earth-900);
 }
 .onDark:hover:not(:disabled) {
   background: var(--earth-100);
 }
 
-.gold {
-  background: var(--saffron-300);
-  color: var(--earth-900);
-  border: 1.5px solid var(--saffron-300);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
+.dark {
+  background: var(--earth-900);
+  color: var(--white);
 }
-.gold:hover:not(:disabled) {
-  background: var(--saffron-400);
-  border-color: var(--saffron-400);
+.dark:hover:not(:disabled) {
+  background: var(--earth-800);
 }
 
-.goldOutline {
+.orange {
+  background: var(--saffron-400);
+  color: var(--white);
+}
+.orange:hover:not(:disabled) {
+  background: var(--saffron-500);
+}
+
+.lion {
+  background: var(--earth-400);
+  color: var(--white);
+}
+.lion:hover:not(:disabled) {
+  background: var(--earth-500);
+}
+
+.outline {
+  background: transparent;
+  color: var(--fg-1);
+  border-color: var(--earth-900);
+}
+.outline:hover:not(:disabled) {
+  background: var(--earth-900);
+  color: var(--earth-50);
+}
+
+.outlineLight {
   background: transparent;
   color: var(--earth-50);
-  border: 1.5px solid var(--saffron-300);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.18);
+  border-color: var(--earth-50);
 }
-.goldOutline:hover:not(:disabled) {
-  background: rgba(255, 152, 0, 0.14);
-  border-color: var(--saffron-400);
-  color: var(--earth-50);
+.outlineLight:hover:not(:disabled) {
+  background: var(--earth-50);
+  color: var(--earth-900);
 }

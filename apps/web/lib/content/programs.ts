@@ -3,6 +3,7 @@ import { PROGRAMS_QUERY, PROGRAM_QUERY, PROGRAM_SLUGS_QUERY } from '../sanity/qu
 import { fetchStatic } from '../sanity/fetchStatic';
 import type { PROGRAMS_QUERY_RESULT, PROGRAM_QUERY_RESULT } from '../sanity/sanity.types';
 import { sanityFetch } from '../sanity/live';
+import { urlFor } from '../sanity/image';
 
 /**
  * Third-party Know Your Rights guides, published exactly as supplied.
@@ -38,7 +39,40 @@ const PROGRAM_DOCUMENTS: Readonly<Record<string, ReadonlyArray<ProgramDocument>>
   ],
 };
 
+/**
+ * Built-in card photos, keyed by program slug — the ones from the site design.
+ * Used only when the program has no Card Photo in the CMS; a program with
+ * neither gets a plain band in its tone colour.
+ */
+const PROGRAM_PHOTOS: Readonly<Record<string, string>> = {
+  immigration: '/brand/home/program-immigration.jpg',
+  'senior-services': '/brand/home/program-senior-services.jpg',
+  'mental-wellbeing': '/brand/home/program-mental-wellbeing.jpg',
+  'workforce-development': '/brand/home/program-workforce-development.jpg',
+};
+
 type CmsProgram = NonNullable<PROGRAM_QUERY_RESULT>;
+
+/** The card shows photos as a 339:175 strip; 800px wide covers a 2x screen. */
+const CARD_PHOTO_WIDTH = 800;
+const CARD_PHOTO_HEIGHT = Math.round((CARD_PHOTO_WIDTH * 175) / 339);
+
+/**
+ * The card photo: the CMS image cropped around its hotspot, else the built-in
+ * photo for that slug, else none.
+ */
+function toCardPhoto(program: CmsProgram, slug: string): Pick<Program, 'imageSrc' | 'imageAlt'> {
+  const image = program.image;
+
+  if (image?.asset) {
+    return {
+      imageSrc: urlFor(image).width(CARD_PHOTO_WIDTH).height(CARD_PHOTO_HEIGHT).fit('crop').url(),
+      imageAlt: image.alt ?? '',
+    };
+  }
+
+  return PROGRAM_PHOTOS[slug] ? { imageSrc: PROGRAM_PHOTOS[slug] } : {};
+}
 
 /**
  * Maps a CMS program onto the shape the UI renders, attaching any repo-held
@@ -76,6 +110,7 @@ function toProgram(program: CmsProgram): Program {
         }
       : {}),
     ...(PROGRAM_DOCUMENTS[slug] ? { documents: PROGRAM_DOCUMENTS[slug] } : {}),
+    ...toCardPhoto(program, slug),
   };
 }
 

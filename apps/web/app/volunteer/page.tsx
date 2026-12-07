@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ComingSoonPage } from '@/components/ComingSoonPage';
+import { CONTACT } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'Become a volunteer',
@@ -12,7 +13,7 @@ export default function VolunteerPage() {
       eyebrow="Become a volunteer"
       title="Every program we run is staffed by volunteers."
       lead="Immigration clinics, older adult services, mental health outreach, workforce development — all of it is member volunteers giving their time."
-      note="The volunteer sign-up form is being prepared. In the meantime, email info@eclosangeles.org or call (323) 508-9960 and we'll get you started."
+      note={`The volunteer sign-up form is being prepared. In the meantime, email ${CONTACT.email} or call ${CONTACT.phone} and we'll get you started.`}
     />
   );
 }

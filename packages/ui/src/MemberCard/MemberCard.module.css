@@ -1,66 +1,74 @@
 .card {
-  background: var(--bg-surface);
-  color: var(--fg-1);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-lg);
-  padding: 32px;
-  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: 38px;
+  min-height: 295px;
+  padding: 28px 26px 28px 30px;
+  border-radius: 20px;
+  background: var(--earth-50);
+  color: var(--fg-1);
 }
 
 .primary {
   background: var(--bg-inverse);
   color: var(--earth-50);
-  border: none;
-  box-shadow: var(--shadow-md);
 }
 
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 39px;
 }
 
 .label {
-  font-size: 12px;
+  font-size: 20px;
   font-weight: 600;
-  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--fg-brand);
+  color: var(--fg-1);
 }
 
 .primary .label {
-  color: var(--saffron-300);
+  color: var(--earth-400);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 39px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  background: var(--earth-50);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--earth-400);
 }
 
 .priceRow {
   display: flex;
   align-items: baseline;
-  gap: var(--space-2);
+  gap: 10px;
 }
 
 .price {
   font-family: var(--font-display);
-  font-size: 64px;
+  font-size: 72px;
   line-height: 1;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.primary .price {
+  color: var(--earth-50);
 }
 
 .cadence {
-  font-size: 16px;
-  color: var(--fg-2);
-}
-
-.primary .cadence {
-  color: var(--fg-on-inverse-2);
+  font-size: 18px;
+  font-weight: 500;
 }
 
 .cta {
   margin-top: auto;
-  padding-top: var(--space-2);
 }
 
 .linkReset {

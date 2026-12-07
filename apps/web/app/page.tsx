@@ -6,28 +6,31 @@ import {
   MissionBlock,
   ProgramGrid,
   ValuesBlock,
+  ValuesStrip,
 } from '@eclosangeles/ui';
-import { getHomePageContent } from '@/lib/content';
+import { MEMBERSHIP_CARDS, getHomePageContent } from '@/lib/content';
 
 export default async function HomePage() {
   const { hero, statements, programs, values, events, knowYourRights, membership } =
     await getHomePageContent();
 
+  // Left out on purpose, to match the home page design: the hero's CMS image and
+  // welcome chip (the hero frames a fixed photo instead), and the eyebrows over
+  // Programs and Values (those run under their headings alone). /about still
+  // shows the values eyebrow.
   return (
     <>
       <Hero
-        imageSrc={hero.imageSrc}
-        imageAlt={hero.imageAlt}
         tagline={hero.tagline}
         title={hero.title}
         titleEmphasis={hero.titleEmphasis}
         lead={hero.lead}
         ctas={hero.ctas}
-        welcomeChip={hero.welcomeChip}
       />
       <MissionBlock statements={statements} />
-      <ProgramGrid programs={programs.items} eyebrow={programs.eyebrow} title={programs.title} />
-      <ValuesBlock values={values.items} eyebrow={values.eyebrow} title={values.title} />
+      <ProgramGrid programs={programs.items} title={programs.title} />
+      <ValuesStrip names={values.items.map((value) => value.name)} />
+      <ValuesBlock values={values.items} title={values.title} />
       <EventsRail
         flyers={events.flyers}
         eyebrow={events.eyebrow}
@@ -38,6 +41,7 @@ export default async function HomePage() {
       />
       <KnowYourRights videos={knowYourRights.videos} />
       <MembershipBlock
+        tiers={MEMBERSHIP_CARDS}
         eyebrow={membership.eyebrow}
         title={membership.title}
         description={membership.description}

@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { LOGO_SRC } from '../brand';
+import { LOGO_HEIGHT, LOGO_SRC, LOGO_WIDTH } from '../brand';
 import styles from './Footer.module.css';
 
 interface FooterColumn {
@@ -23,17 +23,6 @@ const DEFAULT_COLUMNS: ReadonlyArray<FooterColumn> = [
     ],
   },
   {
-    title: 'Programs',
-    links: [
-      // ECLA's four official program areas. Keep in sync with
-      // apps/web/lib/content/programs.ts.
-      { label: 'Immigration Services', href: '/programs/immigration' },
-      { label: 'Older Adult Services', href: '/programs/senior-services' },
-      { label: 'Mental Health Services', href: '/programs/mental-wellbeing' },
-      { label: 'Workforce Development', href: '/programs/workforce-development' },
-    ],
-  },
-  {
     title: 'Get involved',
     links: [
       { label: 'Donate', href: '/donate' },
@@ -46,7 +35,22 @@ const DEFAULT_COLUMNS: ReadonlyArray<FooterColumn> = [
   },
 ];
 
+export interface FooterContact {
+  organization: string;
+  street: string;
+  cityStateZip: string;
+  phone: string;
+  email: string;
+}
+
 export interface FooterProps {
+  /** Address, phone and email — passed in so the site keeps one copy. */
+  contact: FooterContact;
+  /**
+   * Links for the Programs column, inserted after About. Passed in from the
+   * CMS program list, so a new program shows up here without a code change.
+   */
+  programLinks?: ReadonlyArray<{ label: string; href: string }>;
   /**
    * Optional path prefix prepended to every internal link — e.g. to mount the
    * whole site under a sub-path. Defaults to empty (links work as-is), which is
@@ -71,13 +75,20 @@ function withPrefix(prefix: string, href: string): string {
 }
 
 export function Footer({
+  contact,
+  programLinks,
   linkPrefix = '',
-  columns = DEFAULT_COLUMNS,
+  columns: baseColumns = DEFAULT_COLUMNS,
   welcomeText = 'እንኳን ደና መጣችሁ · Welcome',
   rightsTagline = '501(c)(3) nonprofit · Founded 2019',
   meta,
 }: FooterProps) {
   const year = new Date().getFullYear();
+  const [firstColumn, ...otherColumns] = baseColumns;
+  const columns: ReadonlyArray<FooterColumn> =
+    firstColumn && programLinks && programLinks.length > 0
+      ? [firstColumn, { title: 'Programs', links: programLinks }, ...otherColumns]
+      : baseColumns;
   return (
     <footer className={styles.footer}>
       <div className={styles.inner}>
@@ -88,24 +99,24 @@ export function Footer({
                   Eerie Black, so there is no separate negative treatment. */}
               <Image
                 src={LOGO_SRC}
-                width={102}
-                height={40}
+                width={LOGO_WIDTH}
+                height={LOGO_HEIGHT}
                 alt=""
                 aria-hidden="true"
                 className={styles.logo}
               />
             </div>
             <p className={styles.address}>
-              Ethiopian Community Los Angeles
+              {contact.organization}
               <br />
-              8911 S Western Ave
+              {contact.street}
               <br />
-              Los Angeles, CA 90047
+              {contact.cityStateZip}
               <br />
               <span className={styles.contact}>
-                (323) 508-9960
+                {contact.phone}
                 <br />
-                info@eclosangeles.org
+                {contact.email}
               </span>
             </p>
           </div>

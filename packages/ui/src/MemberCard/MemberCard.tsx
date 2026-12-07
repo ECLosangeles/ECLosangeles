@@ -1,13 +1,12 @@
 import Link from 'next/link';
 import { Button } from '../Button';
-import { Tag } from '../Tag';
 import styles from './MemberCard.module.css';
 
 export interface MemberCardProps {
   label: string;
   price: string;
   cadence: string;
-  /** Highlights this card as the recommended option (dark green panel) */
+  /** Highlights this card as the recommended option (Eerie Black panel) */
   primary?: boolean;
   /** Where the join button links. Omit to drop the button — e.g. on a page
    *  that already shows the signup form. */
@@ -28,7 +27,7 @@ export function MemberCard({
     <article className={`${styles.card} ${primary ? styles.primary : ''}`}>
       <header className={styles.header}>
         <div className={styles.label}>{label}</div>
-        {primary && recommendedLabel && <Tag tone="solid">{recommendedLabel}</Tag>}
+        {primary && recommendedLabel && <span className={styles.badge}>{recommendedLabel}</span>}
       </header>
       <div className={styles.priceRow}>
         <span className={styles.price}>{price}</span>
@@ -37,8 +36,8 @@ export function MemberCard({
       {joinHref && (
         <div className={styles.cta}>
           <Link href={joinHref} className={styles.linkReset}>
-            <Button variant={primary ? 'onDark' : 'primary'} size="lg">
-              Join — {price}/yr
+            <Button variant={primary ? 'outlineLight' : 'outline'} size="md">
+              Join Now
             </Button>
           </Link>
         </div>

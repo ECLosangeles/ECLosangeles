@@ -2,7 +2,18 @@ import { Eyebrow } from '../Eyebrow';
 import { MemberCard } from '../MemberCard';
 import styles from './MembershipBlock.module.css';
 
+export interface MembershipTierCard {
+  label: string;
+  /** Display price, e.g. "$120" */
+  price: string;
+}
+
 export interface MembershipBlockProps {
+  /**
+   * The dues cards, first one highlighted. Passed in rather than built in, so
+   * the site keeps a single copy of the prices.
+   */
+  tiers: ReadonlyArray<MembershipTierCard>;
   title?: string;
   eyebrow?: string;
   description?: string;
@@ -10,11 +21,12 @@ export interface MembershipBlockProps {
   /** Set false where the page already shows the signup form, so the cards
    *  don't offer a button that links back to the page you are on. */
   showJoinCta?: boolean;
-  /** Set false to drop the "Most members" badge from the primary card. */
+  /** Set false to drop the "Most popular" badge from the primary card. */
   showRecommendedTag?: boolean;
 }
 
 export function MembershipBlock({
+  tiers,
   title = 'Join us. The community runs on its members.',
   eyebrow = 'Membership',
   description = 'Members vote on board elections, get a say in priorities, and help fund every program ECLA runs.',
@@ -24,27 +36,24 @@ export function MembershipBlock({
 }: MembershipBlockProps) {
   return (
     <section className={styles.section}>
-      <div className={styles.inner}>
+      <div className={styles.panel}>
         <header className={styles.header}>
           <Eyebrow>{eyebrow}</Eyebrow>
           <h2 className={styles.title}>{title}</h2>
           <p className={styles.description}>{description}</p>
         </header>
         <div className={styles.grid}>
-          <MemberCard
-            label="Regular"
-            price="$120"
-            cadence="per year"
-            primary
-            joinHref={showJoinCta ? joinHref : undefined}
-            recommendedLabel={showRecommendedTag ? 'Most members' : undefined}
-          />
-          <MemberCard
-            label="Retired"
-            price="$60"
-            cadence="per year"
-            joinHref={showJoinCta ? joinHref : undefined}
-          />
+          {tiers.map((tier, index) => (
+            <MemberCard
+              key={tier.label}
+              label={tier.label}
+              price={tier.price}
+              cadence="/ per year"
+              primary={index === 0}
+              joinHref={showJoinCta ? joinHref : undefined}
+              recommendedLabel={index === 0 && showRecommendedTag ? 'Most popular' : undefined}
+            />
+          ))}
         </div>
       </div>
     </section>

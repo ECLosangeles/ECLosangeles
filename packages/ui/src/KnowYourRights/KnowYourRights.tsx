@@ -34,7 +34,7 @@ export function KnowYourRights({
     <section className={styles.section}>
       <div className={styles.inner}>
         <header className={styles.header}>
-          <Eyebrow>{eyebrow}</Eyebrow>
+          <Eyebrow color="var(--saffron-400)">{eyebrow}</Eyebrow>
           <h2 className={styles.title}>{title}</h2>
           {description && <p className={styles.description}>{description}</p>}
         </header>
@@ -48,7 +48,26 @@ export function KnowYourRights({
                 allowFullScreen
                 className={styles.frame}
               />
-              <h3 className={styles.videoTitle}>{video.title}</h3>
+              <div className={styles.caption}>
+                <h3 className={styles.videoTitle}>{video.title}</h3>
+                <a
+                  href={video.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.watch}
+                  aria-label={`Watch “${video.title}” on YouTube (opens in a new tab)`}
+                >
+                  <svg aria-hidden="true" width="16" height="14" viewBox="0 0 16 14" fill="none">
+                    <path
+                      d="M1 7h13M8.5 1.5 14 7l-5.5 5.5"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </a>
+              </div>
             </article>
           ))}
         </div>

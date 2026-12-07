@@ -1,22 +1,23 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Button } from '../Button';
+import { Button, type ButtonVariant } from '../Button';
 import styles from './Hero.module.css';
 
 export interface HeroProps {
+  /** The photo in the stamp-edged frame */
   imageSrc?: string;
   imageAlt?: string;
   linkPrefix?: string;
   tagline?: string;
   title?: string;
+  /** The end of the headline. Set in the same style — kept separate only
+   *  because the CMS stores the headline in two fields. */
   titleEmphasis?: string;
   lead?: string;
   ctas?: ReadonlyArray<{
     label: string;
     href: string;
   }>;
-  /** Amharic welcome chip text shown over the hero image */
-  welcomeChip?: string;
 }
 
 const DEFAULT_TITLE = 'A trusted neighbor for Ethiopian families across';
@@ -27,6 +28,10 @@ const DEFAULT_CTAS: ReadonlyArray<{ label: string; href: string }> = [
   { label: 'Volunteer', href: '/about' },
   { label: 'Get services →', href: '/programs' },
 ];
+
+/** One colour per call to action, in the order the design sets them. */
+const CTA_VARIANTS: ReadonlyArray<ButtonVariant> = ['dark', 'primary', 'orange', 'lion'];
+
 function resolveHref(linkPrefix: string, href: string) {
   if (href.startsWith('http') || href.startsWith('#') || href.startsWith(linkPrefix)) {
     return href;
@@ -36,57 +41,61 @@ function resolveHref(linkPrefix: string, href: string) {
 }
 
 export function Hero({
-  imageSrc = '/brand/hero.png',
-  imageAlt = 'Ethiopian Community Los Angeles members gathered together',
+  imageSrc = '/brand/home/hero-photo.jpg',
+  imageAlt = 'A mother holding her young son in a park',
   linkPrefix = '',
   tagline = 'Serving Greater LA since 2019',
   title = DEFAULT_TITLE,
   titleEmphasis = DEFAULT_TITLE_EMPHASIS,
   lead = "An inclusive, nonpolitical, nonreligious civic organization — supporting our community's social, economic, educational, health, and cultural needs.",
   ctas = DEFAULT_CTAS,
-  welcomeChip = 'እንኳን ደህና መጣችሁ',
 }: HeroProps) {
   return (
     <section className={styles.hero}>
-      <Image src={imageSrc} alt={imageAlt} fill priority sizes="100vw" className={styles.image} />
-      <div className={styles.overlay} aria-hidden="true" />
       <div className={styles.inner}>
         <div className={styles.text}>
-          <div className={styles.tag}>
-            <span className={styles.tagDot} />
-            {tagline}
-          </div>
+          <p className={styles.tagline}>{tagline}</p>
           <h1 className={styles.title}>
-            {title} {titleEmphasis && <em>{titleEmphasis}</em>}
+            {title} {titleEmphasis}
           </h1>
           <p className={styles.lead}>{lead}</p>
           <div className={styles.ctas}>
-            {ctas.slice(0, 4).map((cta, index) => (
+            {ctas.slice(0, CTA_VARIANTS.length).map((cta, index) => (
               <Link
                 key={`${cta.href}-${cta.label}`}
                 href={resolveHref(linkPrefix, cta.href)}
                 className={styles.linkReset}
               >
-                <Button
-                  variant={
-                    index === 0
-                      ? 'cta'
-                      : index === 1
-                        ? 'primary'
-                        : index === 2
-                          ? 'gold'
-                          : 'goldOutline'
-                  }
-                  size="lg"
-                >
+                <Button variant={CTA_VARIANTS[index]} size="lg">
                   {cta.label}
                 </Button>
               </Link>
             ))}
           </div>
         </div>
-        <div className={styles.welcome} lang="am">
-          {welcomeChip}
+
+        <div className={styles.collage}>
+          {/* The photo is clipped to the stamp-edged outline from the design. */}
+          <div className={styles.photo}>
+            <Image
+              src={imageSrc}
+              alt={imageAlt}
+              fill
+              priority
+              sizes="(max-width: 980px) 100vw, 640px"
+              className={styles.photoImage}
+            />
+          </div>
+          {/* The lion and stacked-cups tiles — decorative brand artwork. */}
+          <Image
+            src="/brand/home/hero-tiles.svg"
+            alt=""
+            aria-hidden="true"
+            width={633}
+            height={391}
+            priority
+            className={styles.tiles}
+          />
         </div>
       </div>
     </section>

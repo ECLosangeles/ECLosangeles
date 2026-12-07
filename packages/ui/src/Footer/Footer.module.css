@@ -1,20 +1,27 @@
 .footer {
   background: var(--earth-900);
-  color: var(--earth-100);
-  padding: var(--space-8) var(--space-6) var(--space-6);
+  color: var(--earth-50);
+  padding: 115px var(--space-6) var(--space-6);
 }
 
 .inner {
-  max-width: var(--container-max);
+  max-width: var(--container-page);
   margin: 0 auto;
 }
 
 .top {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: var(--space-7);
-  padding-bottom: var(--space-7);
+  grid-template-columns: 427px repeat(3, 285px);
+  gap: 0;
+  padding-bottom: var(--space-9);
   border-bottom: 1px solid rgba(239, 219, 178, 0.12);
+}
+
+@media (max-width: 1280px) {
+  .top {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: var(--space-6);
+  }
 }
 
 @media (max-width: 880px) {
@@ -38,27 +45,26 @@
   display: flex;
   gap: 10px;
   align-items: center;
-  margin-bottom: var(--space-4);
+  margin: 0;
 }
 
-/* The official logotype — the same artwork the header uses, a touch larger
-   because the footer has the room. */
+/* The official logotype — the same artwork the header uses. */
 .logo {
-  height: 40px;
+  height: 32px;
   width: auto;
 }
 
 .address {
-  font-size: 14px;
-  line-height: 22px;
-  color: rgba(239, 219, 178, 0.7);
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 500;
+  color: var(--earth-50);
   max-width: 320px;
-  margin: 0;
+  margin: 39px 0 0;
 }
 
 .contact {
-  display: inline-block;
-  margin-top: var(--space-2);
+  display: inline;
 }
 
 .column {
@@ -67,12 +73,11 @@
 }
 
 .columnTitle {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--saffron-300);
-  margin-bottom: 14px;
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 700;
+  color: var(--earth-50);
+  margin: 7px 0 26px;
 }
 
 .list {
@@ -81,19 +86,22 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 5px;
 }
 
 .link {
-  color: rgba(239, 219, 178, 0.85);
-  text-decoration: none;
-  font-size: 14px;
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 500;
+  color: var(--earth-50);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
   transition: color var(--duration-fast) var(--ease-standard);
 }
 
 .link:hover {
-  color: var(--saffron-300);
-  text-decoration: underline;
+  color: var(--saffron-400);
 }
 
 .bottom {
@@ -102,7 +110,7 @@
   align-items: center;
   padding-top: var(--space-5);
   font-size: 13px;
-  color: rgba(239, 219, 178, 0.55);
+  color: rgba(239, 219, 178, 0.6);
   flex-wrap: wrap;
   gap: 12px;
 }

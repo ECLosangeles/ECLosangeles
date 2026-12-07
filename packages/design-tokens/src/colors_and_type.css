@@ -89,7 +89,7 @@
      wheat tints rather than pure white, and full-bleed dark sections
      use Eerie Black rather than a dark green. */
   --bg-base: var(--earth-50); /* page background — Wheat */
-  --bg-surface: #f7ecd6; /* cards — a lighter Wheat, reads above the page */
+  --bg-surface: #f5ebd6; /* cards — Light Cream, a lighter Wheat that reads above the page */
   --bg-elevated: #fbf5e8; /* popovers, modals — lighter still */
   --bg-inverse: var(--earth-900); /* dark sections — Eerie Black */
   --bg-muted: var(--earth-100); /* subtle panel inset */
@@ -140,8 +140,8 @@
      The fallback stacks below ensure non-Next consumers (e.g.
      standalone HTML preview) still render reasonably.
      ------------------------------------------------------------ */
-  --font-display: 'Fraunces', 'Iowan Old Style', 'Apple Garamond', Georgia, serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-display: 'Libre Caslon Text', 'Iowan Old Style', 'Apple Garamond', Georgia, serif;
+  --font-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
   --font-amharic: 'Noto Sans Ethiopic', 'Nyala', 'Abyssinica SIL', sans-serif;
   --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
 
@@ -149,38 +149,39 @@
      TYPOGRAPHY — Type scale (semantic)
      ------------------------------------------------------------ */
 
-  /* Display & headings (Fraunces) */
+  /* Display & headings (Libre Caslon Text — ships in 400 and 700 only, so
+     headings are 700; a 500/600 request would silently fall back to 400) */
   --text-display-1-size: 96px;
   --text-display-1-line: 96px;
   --text-display-1-tracking: -0.02em;
-  --text-display-1-weight: 500;
+  --text-display-1-weight: 700;
 
   --text-display-2-size: 72px;
   --text-display-2-line: 76px;
   --text-display-2-tracking: -0.02em;
-  --text-display-2-weight: 500;
+  --text-display-2-weight: 700;
 
   --text-h1-size: 56px;
   --text-h1-line: 62px;
   --text-h1-tracking: -0.018em;
-  --text-h1-weight: 500;
+  --text-h1-weight: 700;
 
   --text-h2-size: 40px;
   --text-h2-line: 48px;
   --text-h2-tracking: -0.014em;
-  --text-h2-weight: 500;
+  --text-h2-weight: 700;
 
   --text-h3-size: 28px;
   --text-h3-line: 36px;
   --text-h3-tracking: -0.01em;
-  --text-h3-weight: 600;
+  --text-h3-weight: 700;
 
   --text-h4-size: 22px;
   --text-h4-line: 30px;
   --text-h4-tracking: -0.005em;
   --text-h4-weight: 600;
 
-  /* Body & UI (Inter) */
+  /* Body & UI (Manrope) */
   --text-lead-size: 20px;
   --text-lead-line: 32px;
   --text-lead-weight: 400;
@@ -195,9 +196,10 @@
   --text-caption-size: 13px;
   --text-caption-line: 20px;
 
-  --text-eyebrow-size: 12px;
-  --text-eyebrow-line: 16px;
-  --text-eyebrow-tracking: 0.08em;
+  /* Eyebrows are sentence-case labels in the Option 2 design, not small caps. */
+  --text-eyebrow-size: 22px;
+  --text-eyebrow-line: 30px;
+  --text-eyebrow-tracking: 0;
   --text-eyebrow-weight: 600;
 
   /* ------------------------------------------------------------
@@ -248,9 +250,12 @@
      LAYOUT
      ------------------------------------------------------------ */
   --container-max: 1200px;
+  /* The content width of the Option 2 page design — header, footer and the
+     home page sections line up on it. */
+  --container-page: 1404px;
   --container-wide: 1440px;
   --container-narrow: 720px;
-  --header-height: 72px;
+  --header-height: 77px;
 }
 
 /* =============================================================
@@ -275,7 +280,7 @@ body {
   font-weight: var(--text-body-weight);
 }
 
-/* Headings — Fraunces */
+/* Headings — Libre Caslon Text */
 h1,
 h2,
 h3 {
@@ -332,13 +337,12 @@ p {
   color: var(--fg-2);
 }
 
-/* Eyebrow — small ALL-CAPS label above headings */
+/* Eyebrow — short coloured label above headings */
 .eyebrow {
   font-size: var(--text-eyebrow-size);
   line-height: var(--text-eyebrow-line);
   letter-spacing: var(--text-eyebrow-tracking);
   font-weight: var(--text-eyebrow-weight);
-  text-transform: uppercase;
   color: var(--fg-brand);
 }
 
