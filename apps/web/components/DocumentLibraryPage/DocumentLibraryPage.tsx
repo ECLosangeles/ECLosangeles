@@ -21,11 +21,11 @@ export function DocumentLibraryPage({ library }: DocumentLibraryPageProps) {
         <h1 className={styles.title}>{title}</h1>
       </div>
       {documents.length === 0 ? (
-        <p className={styles.empty}>Documents will be posted here soon.</p>
+        <p className={styles.empty}>{library.emptyMessage}</p>
       ) : (
         <ul className={styles.list}>
           {documents.map((document) => (
-            <li key={document.href} className={styles.item}>
+            <li key={document._key} className={styles.item}>
               <h2 className={styles.itemTitle}>
                 <a
                   href={document.href}
@@ -42,7 +42,7 @@ export function DocumentLibraryPage({ library }: DocumentLibraryPageProps) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Open PDF <span aria-hidden="true">↗</span>
+                {library.openLabel} <span aria-hidden="true">↗</span>
                 <span className={styles.srOnly}> — {document.title}, opens in a new tab</span>
               </a>
             </li>

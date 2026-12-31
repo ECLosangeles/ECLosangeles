@@ -43,6 +43,7 @@ export interface Program {
   documents?: ReadonlyArray<ProgramDocument>;
   /** Videos embedded on the program's page */
   videos?: ReadonlyArray<ProgramVideo>;
+  useHomeVideos?: boolean;
 }
 
 export interface ProgramVideo {
@@ -68,6 +69,7 @@ export interface ProgramDocument {
 }
 
 export interface WalkInClinic {
+  bookingUrl?: string;
   schedule: string; // e.g. "Tuesdays, 10 AM – 2 PM"
   address: string; // multi-line, supports \n
 }
@@ -137,3 +139,5 @@ export interface TimelineEntry {
 }
 
 export { initialBoard, initialMediaGallery, previousSiteVisits } from './defaults';
+export { pageDefaults, initialPage, initialDocuments, initialHistory } from './pages';
+export type { PageId, LibraryId } from './pages';

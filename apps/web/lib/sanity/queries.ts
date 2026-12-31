@@ -69,7 +69,8 @@ export const PROGRAMS_QUERY = defineQuery(`
     body,
     helpsWith,
     whatToBring,
-    walkInClinic{schedule, address},
+    walkInClinic{schedule, address, bookingUrl},
+    useHomeVideos,
     videos[]{title, url}
   }
 `);
@@ -85,7 +86,8 @@ export const PROGRAM_QUERY = defineQuery(`
     body,
     helpsWith,
     whatToBring,
-    walkInClinic{schedule, address},
+    walkInClinic{schedule, address, bookingUrl},
+    useHomeVideos,
     videos[]{title, url}
   }
 `);
@@ -147,7 +149,24 @@ export const STORIES_QUERY = defineQuery(`
     "slug": slug.current,
     title,
     excerpt,
+    "hasBody": showFullStory == true && count(body) > 0,
     publishedAt,
     authorName
+  }
+`);
+
+export const STORY_QUERY = defineQuery(`
+  *[_type == "story" && slug.current == $slug && showFullStory == true && count(body) > 0][0]{
+    title, excerpt, authorName, publishedAt, body,
+    coverImage{asset, crop, hotspot, alt}
+  }
+`);
+
+// Each singleton uses its type as the document id. Keep the original source
+// paths for Presentation and resolve the uploaded PDF URLs in the same read.
+export const PAGE_QUERY = defineQuery(`
+  *[_type == $id && _id == $id][0]{
+    "page": @,
+    "documents": documents[]{_key, title, href, "url": file.asset->url}
   }
 `);

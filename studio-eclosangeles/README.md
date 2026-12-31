@@ -116,13 +116,13 @@ need setting to point at something else.
 Without this, published edits do not appear on the live site until the next
 deploy: pages are statically generated and cached indefinitely.
 
-| Field   | Value                                                                               |
-| ------- | ----------------------------------------------------------------------------------- |
-| URL     | `https://<site>/api/revalidate`                                                     |
-| Dataset | `production`                                                                        |
-| Trigger | Create, Update, Delete                                                              |
-| Filter  | `_type in ["homePage","program","eventGallery","boardPage","mediaGallery","story"]` |
-| Secret  | the same string as `SANITY_REVALIDATE_SECRET`                                       |
+| Field   | Value                                                                                                                                                                                                                                                   |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| URL     | `https://<site>/api/revalidate`                                                                                                                                                                                                                         |
+| Dataset | `production`                                                                                                                                                                                                                                            |
+| Trigger | Create, Update, Delete                                                                                                                                                                                                                                  |
+| Filter  | `_type in ["homePage","program","eventGallery","boardPage","mediaGallery","story","aboutPage","annualReportsPage","bylawsPage","financialsPage","programsPage","eventsPage","donatePage","membershipPage","volunteerPage","contactPage","storiesPage"]` |
+| Secret  | the same string as `SANITY_REVALIDATE_SECRET`                                                                                                                                                                                                           |
 
 **4. `SITE_ORIGIN` repository variable** — GitHub → Settings → Secrets and
 variables → Actions → Variables. Set it to the deployed site's URL so the
@@ -136,13 +136,9 @@ Content types live in [`schemaTypes/`](./schemaTypes):
   fixed id `homePage`. The Studio enforces this: the desk structure in
   [`structure.ts`](./structure.ts) opens that document directly, and
   [`sanity.config.ts`](./sanity.config.ts) strips the create/duplicate/delete
-  actions for singleton types. **Do not** turn `homePage` into a
-  freely-creatable type — the website queries `*[_type == "homePage"][0]` and
-  would pick a random duplicate.
-
-  > The site was bilingual until it moved to English-only. The old
-  > `homePage-en` / `homePage-am` documents and the Document
-  > Internationalization plugin are gone; the seed script deletes the leftovers.
+  actions for singleton types. The website queries the fixed id to avoid
+  picking up retired bilingual home pages. Old language fields and translation
+  metadata can still generate validation warnings on those retired documents.
 
   The featured photo, value icons and membership tiers use the current design
   and rates until an editor supplies replacements. Membership prices shown on
@@ -164,7 +160,34 @@ Content types live in [`schemaTypes/`](./schemaTypes):
   still work. The slug is optional for new albums.
 - **Site Stats** (`siteStats`) — keeps the new site's visit count. The footer
   includes 17,000 earlier visits. Do not add those visits to the stored count.
-- **Story** (`story`) — a community story shown on `/stories`.
+- **Our Stories** controls the introduction on `/stories`. Under **Stories**,
+  edit each excerpt and full article. Enable **Link to the full story** when the body is ready.
+  Until then the site shows the excerpt only.
+
+### Editing the other pages
+
+Open the page by name under **Content**. Each page has a single document.
+Use **Search and sharing** to change its browser title and description.
+
+- **About Us** includes history paragraphs and a timeline. Edit mission, vision
+  and values on **Home Page** to update both pages.
+- **Annual Reports**, **Bylaws** and **Financials** each have an ordered list
+  of PDFs. Upload a replacement to override an original file. Remove an entry
+  to take it off the page.
+- **What We Do** sets the programs overview and shared section headings.
+  Edit each service, photo, video source and optional clinic booking link in
+  **Programs**. The two third-party immigration guides stay in the repository.
+- **Current Events** can override the introduction from **Home Page**.
+  Add and reorder shared flyers on **Home Page**.
+- **Donate** and **Membership** control the copy around the Bloomerang forms.
+  Update displayed membership rates on **Home Page** and charges in Bloomerang.
+- **Volunteer** supports an optional sign-up link. **Contact** controls the
+  form labels and shared contact details, including the footer. The existing
+  contact form endpoint does not send email.
+
+The Studio and site share the initial content in
+[`pages.ts`](../packages/content-schema/src/pages.ts). Publishing a page
+replaces those defaults with its saved content.
 
 New types appear in the Studio automatically unless they are given their own
 section in [`structure.ts`](./structure.ts). Add to `SINGLETON_TYPES` there only

@@ -1,9 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-// Direct path, not '@/lib/content': this is a client component, and the index
-// also re-exports the server-only Sanity loaders.
-import { CONTACT } from '@/lib/content/contact';
 import styles from './BloomerangWidget.module.css';
 
 type BloomerangWidgetProps = {
@@ -11,6 +8,7 @@ type BloomerangWidgetProps = {
   src: string;
   /** Shown if the loader script itself fails to download. */
   fallbackLabel: string;
+  email: string;
 };
 
 /**
@@ -26,7 +24,7 @@ type BloomerangWidgetProps = {
  * internal http://localhost:55386. The widget therefore always fails on
  * http://localhost:3000 — use http://127.0.0.1:3000 to see it render.
  */
-export function BloomerangWidget({ src, fallbackLabel }: BloomerangWidgetProps) {
+export function BloomerangWidget({ src, fallbackLabel, email }: BloomerangWidgetProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
 
@@ -79,8 +77,8 @@ export function BloomerangWidget({ src, fallbackLabel }: BloomerangWidgetProps) 
       <div ref={containerRef} className={styles.widget} />
       {failed && (
         <p className={styles.error}>
-          {fallbackLabel} Please refresh, or email{' '}
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> and we&apos;ll help you directly.
+          {fallbackLabel} Please refresh, or email <a href={`mailto:${email}`}>{email}</a> and
+          we&apos;ll help you directly.
         </p>
       )}
     </div>

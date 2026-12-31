@@ -1,12 +1,8 @@
-import type { Metadata } from 'next';
 import { DocumentLibraryPage } from '@/components/DocumentLibraryPage';
-import { BYLAWS } from '@/lib/content';
+import { getDocumentLibrary, pageMetadata } from '@/lib/content';
 
-export const metadata: Metadata = {
-  title: 'Bylaws',
-  description: "ECLA's bylaws, in English and Amharic.",
-};
+export const generateMetadata = () => pageMetadata('bylawsPage');
 
-export default function BylawsPage() {
-  return <DocumentLibraryPage library={BYLAWS} />;
+export default async function BylawsPage() {
+  return <DocumentLibraryPage library={await getDocumentLibrary('bylawsPage')} />;
 }

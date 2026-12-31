@@ -1,3 +1,4 @@
+import {pageTypes} from './pages'
 import {boardPage} from './boardPage'
 import {mediaGallery} from './mediaGallery'
 import {eventGallery} from './eventGallery'
@@ -8,6 +9,7 @@ import {story} from './story'
 
 export const schemaTypes = [
   homePage,
+  ...pageTypes,
   boardPage,
   mediaGallery,
   program,

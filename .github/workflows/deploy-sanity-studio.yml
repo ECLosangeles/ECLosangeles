@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - 'studio-eclosangeles/**'
+      - 'packages/content-schema/src/pages.ts'
       - '.github/workflows/deploy-sanity-studio.yml'
   workflow_dispatch:
 

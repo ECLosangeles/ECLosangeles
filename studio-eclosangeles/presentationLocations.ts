@@ -1,3 +1,4 @@
+import {pageLocations} from './schemaTypes/pages'
 import {defineLocations} from 'sanity/presentation'
 import type {PresentationPluginOptions} from 'sanity/presentation'
 
@@ -9,8 +10,20 @@ import type {PresentationPluginOptions} from 'sanity/presentation'
  * "Used on" list they can click straight through to.
  */
 export const locations: NonNullable<PresentationPluginOptions['resolve']>['locations'] = {
+  ...Object.fromEntries(
+    Object.entries(pageLocations).map(([id, location]) => [
+      id,
+      defineLocations({locations: [location]}),
+    ]),
+  ),
   homePage: defineLocations({
-    locations: [{title: 'Home', href: '/'}],
+    locations: [
+      {title: 'Home', href: '/'},
+      pageLocations.aboutPage,
+      pageLocations.eventsPage,
+      pageLocations.membershipPage,
+      pageLocations.programsPage,
+    ],
   }),
 
   boardPage: defineLocations({
@@ -46,11 +59,14 @@ export const locations: NonNullable<PresentationPluginOptions['resolve']>['locat
   }),
 
   story: defineLocations({
-    select: {title: 'title'},
-    // No story detail route exists yet — the listing is the only place a story
-    // appears. Add its own location here when that route lands.
-    resolve: () => ({
-      locations: [{title: 'Our stories', href: '/stories'}],
+    select: {title: 'title', slug: 'slug.current', showFullStory: 'showFullStory'},
+    resolve: (doc) => ({
+      locations: [
+        pageLocations.storiesPage,
+        ...(doc?.showFullStory && doc.slug
+          ? [{title: doc.title || 'Story', href: `/stories/${doc.slug}`}]
+          : []),
+      ],
     }),
   }),
 }

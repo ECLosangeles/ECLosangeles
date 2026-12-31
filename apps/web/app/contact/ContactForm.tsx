@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
+import type { pageDefaults } from '@eclosangeles/content-schema';
 import { Button, Eyebrow } from '@eclosangeles/ui';
 import styles from './ContactForm.module.css';
 
@@ -18,14 +19,7 @@ const schema = z.object({
 
 type ContactFormValues = z.infer<typeof schema>;
 
-const TOPIC_LABEL: Record<(typeof TOPICS)[number], string> = {
-  general: 'General question',
-  programs: 'Program services',
-  volunteer: 'Volunteering',
-  press: 'Press / partnership',
-};
-
-export function ContactForm() {
+export function ContactForm({ copy }: { copy: typeof pageDefaults.contactPage }) {
   const [submitState, setSubmitState] = useState<'idle' | 'success' | 'error'>('idle');
 
   const {
@@ -66,44 +60,42 @@ export function ContactForm() {
 
   return (
     <form className={styles.card} onSubmit={handleSubmit(onSubmit)} noValidate>
-      <Eyebrow>What&apos;s this about?</Eyebrow>
-      <select className={styles.select} {...register('topic')}>
+      <Eyebrow>{copy.topicLabel}</Eyebrow>
+      <select aria-label={copy.topicLabel} className={styles.select} {...register('topic')}>
         {TOPICS.map((t) => (
           <option key={t} value={t}>
-            {TOPIC_LABEL[t]}
+            {copy[`${t}Topic`]}
           </option>
         ))}
       </select>
 
-      <Eyebrow className={styles.eyebrowSpaced}>Your details</Eyebrow>
-      <FormField label="Name" error={errors.name?.message}>
-        <input className={styles.input} placeholder="Selam Bekele" {...register('name')} />
+      <Eyebrow className={styles.eyebrowSpaced}>{copy.detailsLabel}</Eyebrow>
+      <FormField label={copy.nameLabel} error={errors.name?.message}>
+        <input className={styles.input} placeholder={copy.namePlaceholder} {...register('name')} />
       </FormField>
-      <FormField label="Email" error={errors.email?.message}>
+      <FormField label={copy.emailLabel} error={errors.email?.message}>
         <input
           className={styles.input}
           type="email"
-          placeholder="you@example.com"
+          placeholder={copy.emailPlaceholder}
           {...register('email')}
         />
       </FormField>
-      <FormField label="Message" error={errors.message?.message}>
+      <FormField label={copy.messageLabel} error={errors.message?.message}>
         <textarea
           className={styles.textarea}
           rows={5}
-          placeholder="What's on your mind?"
+          placeholder={copy.messagePlaceholder}
           {...register('message')}
         />
       </FormField>
 
       <div className={styles.submitRow}>
         <Button variant="primary" size="lg" type="submit" disabled={isSubmitting}>
-          {isSubmitting ? 'Sending…' : 'Send message'}
+          {isSubmitting ? copy.sendingLabel : copy.submitLabel}
         </Button>
       </div>
-      {submitState === 'error' && (
-        <p className={styles.error}>Something went wrong. Please try again.</p>
-      )}
+      {submitState === 'error' && <p className={styles.error}>{copy.errorMessage}</p>}
     </form>
   );
 }

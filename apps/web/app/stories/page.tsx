@@ -1,27 +1,19 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Eyebrow } from '@eclosangeles/ui';
-import { getStories } from '@/lib/content';
+import { getStories, getPage, pageMetadata } from '@/lib/content';
 import styles from './page.module.css';
 
-export const metadata: Metadata = {
-  title: 'Our stories',
-  description:
-    'Stories from ECLA volunteers, members, and the community we serve. Names and details shared with consent.',
-};
+export const generateMetadata = () => pageMetadata('storiesPage');
 
 export default async function StoriesPage() {
-  const stories = await getStories();
+  const [stories, page] = await Promise.all([getStories(), getPage('storiesPage')]);
 
   return (
     <main className={styles.main}>
       <div className={styles.intro}>
-        <Eyebrow>Our stories</Eyebrow>
-        <h1 className={styles.title}>The community in its own words.</h1>
-        <p className={styles.lead}>
-          A small but growing collection of stories from ECLA members, volunteers, and the neighbors
-          we serve. New stories are added as they&apos;re shared with us.
-        </p>
+        <Eyebrow>{page.eyebrow}</Eyebrow>
+        <h1 className={styles.title}>{page.title}</h1>
+        {page.lead && <p className={styles.lead}>{page.lead}</p>}
       </div>
       <div className={styles.list}>
         {stories.map((story) => (
@@ -34,9 +26,13 @@ export default async function StoriesPage() {
               })}
             </time>
             <h2 className={styles.cardTitle}>
-              <Link href={`/stories/${story.slug}`} className={styles.cardLink}>
-                {story.title}
-              </Link>
+              {story.hasBody ? (
+                <Link href={`/stories/${story.slug}`} className={styles.cardLink}>
+                  {story.title}
+                </Link>
+              ) : (
+                story.title
+              )}
             </h2>
             <p className={styles.excerpt}>{story.excerpt}</p>
             {story.authorName && <p className={styles.author}>— {story.authorName}</p>}

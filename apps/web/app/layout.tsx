@@ -6,7 +6,7 @@ import { Suspense } from 'react';
 import { SiteHeader } from '@/components/SiteHeader';
 import { VisitCounter } from '@/components/VisitCounter';
 import { VisualEditingBridge } from '@/components/VisualEditingBridge';
-import { CONTACT, getGalleryYears, getMediaGallery, getPrograms } from '@/lib/content';
+import { getContact, getGalleryYears, getMediaGallery, getPrograms } from '@/lib/content';
 import { FOOTER_COPY, NAV_COPY } from '@/lib/site-copy';
 import { SanityLive } from '@/lib/sanity/live';
 import './globals.css';
@@ -107,7 +107,7 @@ async function buildNav(): Promise<{
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { nav, programLinks } = await buildNav();
+  const [{ nav, programLinks }, contact] = await Promise.all([buildNav(), getContact()]);
 
   return (
     <html
@@ -118,7 +118,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <SiteHeader nav={nav} homeHref="/" />
         {children}
         <Footer
-          contact={CONTACT}
+          contact={contact}
           programLinks={programLinks}
           welcomeText={`እንኳን ደና መጣችሁ · ${FOOTER_COPY.welcome}`}
           rightsTagline={FOOTER_COPY.rights}

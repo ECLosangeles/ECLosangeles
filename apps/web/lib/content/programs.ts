@@ -98,10 +98,12 @@ function toProgram(program: CmsProgram): Program {
       ? {
           walkInClinic: {
             schedule: program.walkInClinic.schedule,
+            bookingUrl: program.walkInClinic.bookingUrl ?? undefined,
             address: program.walkInClinic.address,
           },
         }
       : {}),
+    useHomeVideos: program.useHomeVideos ?? slug === 'immigration',
     ...(program.videos?.length
       ? {
           videos: program.videos

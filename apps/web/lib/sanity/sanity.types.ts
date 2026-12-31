@@ -15,6 +15,19 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type SanityFileAssetReference = {
+  _ref: string;
+  _type: 'reference';
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: 'sanity.fileAsset';
+};
+
+export type DocumentLinkFile = {
+  asset?: SanityFileAssetReference;
+  media?: unknown; // Unable to locate the referenced type "media" in schema
+  _type: 'file';
+};
+
 export type SiteStats = {
   _id: string;
   _type: 'siteStats';
@@ -40,6 +53,7 @@ export type Story = {
   title?: string;
   slug?: Slug;
   excerpt?: string;
+  showFullStory?: boolean;
   body?: Array<{
     children?: Array<{
       marks?: Array<string>;
@@ -154,8 +168,10 @@ export type Program = {
   whatToBring?: string;
   walkInClinic?: {
     schedule?: string;
+    bookingUrl?: string;
     address?: string;
   };
+  useHomeVideos?: boolean;
   videos?: Array<{
     title?: string;
     url?: string;
@@ -200,6 +216,227 @@ export type BoardPage = {
       _type: 'image';
     };
     _type: 'member';
+    _key: string;
+  }>;
+};
+
+export type StoriesPage = {
+  _id: string;
+  _type: 'storiesPage';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+};
+
+export type ContactPage = {
+  _id: string;
+  _type: 'contactPage';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  organization?: string;
+  street?: string;
+  cityStateZip?: string;
+  phone?: string;
+  email?: string;
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  contactTitle?: string;
+  phoneLabel?: string;
+  emailLabel?: string;
+  addressTitle?: string;
+  hours?: string;
+  topicLabel?: string;
+  generalTopic?: string;
+  programsTopic?: string;
+  volunteerTopic?: string;
+  pressTopic?: string;
+  detailsLabel?: string;
+  nameLabel?: string;
+  messageLabel?: string;
+  namePlaceholder?: string;
+  emailPlaceholder?: string;
+  messagePlaceholder?: string;
+  submitLabel?: string;
+  sendingLabel?: string;
+  errorMessage?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+};
+
+export type VolunteerPage = {
+  _id: string;
+  _type: 'volunteerPage';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  note?: string;
+  actionLabel?: string;
+  actionHref?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+};
+
+export type MembershipPage = {
+  _id: string;
+  _type: 'membershipPage';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  fallbackLabel?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+};
+
+export type DonatePage = {
+  _id: string;
+  _type: 'donatePage';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  disclaimer?: string;
+  fallbackLabel?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+};
+
+export type EventsPage = {
+  _id: string;
+  _type: 'eventsPage';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+};
+
+export type ProgramsPage = {
+  _id: string;
+  _type: 'programsPage';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  cardLabel?: string;
+  backLabel?: string;
+  programLabel?: string;
+  videosTitle?: string;
+  documentsTitle?: string;
+  documentsIntro?: string;
+  helpsTitle?: string;
+  bringTitle?: string;
+  clinicLabel?: string;
+  bookingLabel?: string;
+  clinicNote?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+};
+
+export type FinancialsPage = {
+  _id: string;
+  _type: 'financialsPage';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  eyebrow?: string;
+  title?: string;
+  openLabel?: string;
+  emptyMessage?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  documents?: Array<{
+    title?: string;
+    file?: DocumentLinkFile;
+    href?: string;
+    _type: 'documentLink';
+    _key: string;
+  }>;
+};
+
+export type BylawsPage = {
+  _id: string;
+  _type: 'bylawsPage';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  eyebrow?: string;
+  title?: string;
+  openLabel?: string;
+  emptyMessage?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  documents?: Array<{
+    title?: string;
+    file?: DocumentLinkFile;
+    href?: string;
+    _type: 'documentLink';
+    _key: string;
+  }>;
+};
+
+export type AnnualReportsPage = {
+  _id: string;
+  _type: 'annualReportsPage';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  eyebrow?: string;
+  title?: string;
+  openLabel?: string;
+  emptyMessage?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  documents?: Array<{
+    title?: string;
+    file?: DocumentLinkFile;
+    href?: string;
+    _type: 'documentLink';
+    _key: string;
+  }>;
+};
+
+export type AboutPage = {
+  _id: string;
+  _type: 'aboutPage';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  missionLabel?: string;
+  visionLabel?: string;
+  historyLabel?: string;
+  historyTitle?: string;
+  readMoreLabel?: string;
+  readMoreHref?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  paragraphs?: Array<string>;
+  timeline?: Array<{
+    date?: string;
+    body?: string;
+    _type: 'milestone';
     _key: string;
   }>;
 };
@@ -473,6 +710,8 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
+  | SanityFileAssetReference
+  | DocumentLinkFile
   | SiteStats
   | SanityImageAssetReference
   | Story
@@ -483,6 +722,17 @@ export type AllSanitySchemaTypes =
   | Program
   | MediaGallery
   | BoardPage
+  | StoriesPage
+  | ContactPage
+  | VolunteerPage
+  | MembershipPage
+  | DonatePage
+  | EventsPage
+  | ProgramsPage
+  | FinancialsPage
+  | BylawsPage
+  | AnnualReportsPage
+  | AboutPage
   | HomePage
   | SanityImagePaletteSwatch
   | SanityImagePalette
@@ -587,7 +837,7 @@ export type HOME_PAGE_QUERY_RESULT = {
 
 // Source: ../apps/web/lib/sanity/queries.ts
 // Variable: PROGRAMS_QUERY
-// Query: *[_type == "program" && defined(slug.current)] | order(order asc){    "slug": slug.current,    title,    order,    tone,    summary,    // The raw image (asset reference, crop and hotspot) rather than a URL, so    // the card can ask the CDN for a crop centred on the editor's hotspot.    image{alt, asset, crop, hotspot},    body,    helpsWith,    whatToBring,    walkInClinic{schedule, address},    videos[]{title, url}  }
+// Query: *[_type == "program" && defined(slug.current)] | order(order asc){    "slug": slug.current,    title,    order,    tone,    summary,    // The raw image (asset reference, crop and hotspot) rather than a URL, so    // the card can ask the CDN for a crop centred on the editor's hotspot.    image{alt, asset, crop, hotspot},    body,    helpsWith,    whatToBring,    walkInClinic{schedule, address, bookingUrl},    useHomeVideos,    videos[]{title, url}  }
 export type PROGRAMS_QUERY_RESULT = Array<{
   slug: string | null;
   title: string | null;
@@ -614,7 +864,9 @@ export type PROGRAMS_QUERY_RESULT = Array<{
   walkInClinic: {
     schedule: string | null;
     address: string | null;
+    bookingUrl: string | null;
   } | null;
+  useHomeVideos: boolean | null;
   videos: Array<{
     title: string | null;
     url: string | null;
@@ -623,7 +875,7 @@ export type PROGRAMS_QUERY_RESULT = Array<{
 
 // Source: ../apps/web/lib/sanity/queries.ts
 // Variable: PROGRAM_QUERY
-// Query: *[_type == "program" && slug.current == $slug][0]{    "slug": slug.current,    title,    tone,    summary,    image{alt, asset, crop, hotspot},    body,    helpsWith,    whatToBring,    walkInClinic{schedule, address},    videos[]{title, url}  }
+// Query: *[_type == "program" && slug.current == $slug][0]{    "slug": slug.current,    title,    tone,    summary,    image{alt, asset, crop, hotspot},    body,    helpsWith,    whatToBring,    walkInClinic{schedule, address, bookingUrl},    useHomeVideos,    videos[]{title, url}  }
 export type PROGRAM_QUERY_RESULT = {
   slug: string | null;
   title: string | null;
@@ -649,7 +901,9 @@ export type PROGRAM_QUERY_RESULT = {
   walkInClinic: {
     schedule: string | null;
     address: string | null;
+    bookingUrl: string | null;
   } | null;
+  useHomeVideos: boolean | null;
   videos: Array<{
     title: string | null;
     url: string | null;
@@ -732,11 +986,707 @@ export type PROGRAM_SLUGS_QUERY_RESULT = Array<string | null>;
 
 // Source: ../apps/web/lib/sanity/queries.ts
 // Variable: STORIES_QUERY
-// Query: *[_type == "story" && defined(slug.current)] | order(publishedAt desc){    "slug": slug.current,    title,    excerpt,    publishedAt,    authorName  }
+// Query: *[_type == "story" && defined(slug.current)] | order(publishedAt desc){    "slug": slug.current,    title,    excerpt,    "hasBody": showFullStory == true && count(body) > 0,    publishedAt,    authorName  }
 export type STORIES_QUERY_RESULT = Array<{
   slug: string | null;
   title: string | null;
   excerpt: string | null;
+  hasBody: boolean | false | null;
   publishedAt: string | null;
   authorName: string | null;
 }>;
+
+// Source: ../apps/web/lib/sanity/queries.ts
+// Variable: STORY_QUERY
+// Query: *[_type == "story" && slug.current == $slug && showFullStory == true && count(body) > 0][0]{    title, excerpt, authorName, publishedAt, body,    coverImage{asset, crop, hotspot, alt}  }
+export type STORY_QUERY_RESULT = {
+  title: string | null;
+  excerpt: string | null;
+  authorName: string | null;
+  publishedAt: string | null;
+  body: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: 'span';
+      _key: string;
+    }>;
+    style?: 'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal';
+    listItem?: 'bullet' | 'number';
+    markDefs?: Array<{
+      href?: string;
+      _type: 'link';
+      _key: string;
+    }>;
+    level?: number;
+    _type: 'block';
+    _key: string;
+  }> | null;
+  coverImage: {
+    asset: SanityImageAssetReference | null;
+    crop: SanityImageCrop | null;
+    hotspot: SanityImageHotspot | null;
+    alt: string | null;
+  } | null;
+} | null;
+
+// Source: ../apps/web/lib/sanity/queries.ts
+// Variable: PAGE_QUERY
+// Query: *[_type == $id && _id == $id][0]{    "page": @,    "documents": documents[]{_key, title, href, "url": file.asset->url}  }
+export type PAGE_QUERY_RESULT =
+  | {
+      page: {
+        _id: string;
+        _type: 'aboutPage';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        eyebrow?: string;
+        title?: string;
+        lead?: string;
+        missionLabel?: string;
+        visionLabel?: string;
+        historyLabel?: string;
+        historyTitle?: string;
+        readMoreLabel?: string;
+        readMoreHref?: string;
+        seoTitle?: string;
+        seoDescription?: string;
+        paragraphs?: Array<string>;
+        timeline?: Array<{
+          date?: string;
+          body?: string;
+          _type: 'milestone';
+          _key: string;
+        }>;
+      };
+      documents: null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'boardPage';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        title?: string;
+        intro?: string;
+        members?: Array<{
+          name?: string;
+          role?: string;
+          bio?: string;
+          photo?: {
+            asset?: SanityImageAssetReference;
+            media?: unknown;
+            hotspot?: SanityImageHotspot;
+            crop?: SanityImageCrop;
+            _type: 'image';
+          };
+          _type: 'member';
+          _key: string;
+        }>;
+      };
+      documents: null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'contactPage';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        organization?: string;
+        street?: string;
+        cityStateZip?: string;
+        phone?: string;
+        email?: string;
+        eyebrow?: string;
+        title?: string;
+        lead?: string;
+        contactTitle?: string;
+        phoneLabel?: string;
+        emailLabel?: string;
+        addressTitle?: string;
+        hours?: string;
+        topicLabel?: string;
+        generalTopic?: string;
+        programsTopic?: string;
+        volunteerTopic?: string;
+        pressTopic?: string;
+        detailsLabel?: string;
+        nameLabel?: string;
+        messageLabel?: string;
+        namePlaceholder?: string;
+        emailPlaceholder?: string;
+        messagePlaceholder?: string;
+        submitLabel?: string;
+        sendingLabel?: string;
+        errorMessage?: string;
+        seoTitle?: string;
+        seoDescription?: string;
+      };
+      documents: null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'donatePage';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        eyebrow?: string;
+        title?: string;
+        lead?: string;
+        disclaimer?: string;
+        fallbackLabel?: string;
+        seoTitle?: string;
+        seoDescription?: string;
+      };
+      documents: null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'eventGallery';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        title?: string;
+        year?: number;
+        slug?: Slug;
+        date?: string;
+        description?: string;
+        publishedAt?: string;
+        cover?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          _type: 'image';
+        };
+        images?: Array<{
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          caption?: string;
+          _type: 'image';
+          _key: string;
+        }>;
+      };
+      documents: null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'eventsPage';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        eyebrow?: string;
+        title?: string;
+        lead?: string;
+        seoTitle?: string;
+        seoDescription?: string;
+      };
+      documents: null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'homePage';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        title?: string;
+        hero?: {
+          tagline?: string;
+          title?: string;
+          titleEmphasis?: string;
+          lead?: string;
+          welcomeChip?: string;
+          photo?: {
+            asset?: SanityImageAssetReference;
+            media?: unknown;
+            hotspot?: SanityImageHotspot;
+            crop?: SanityImageCrop;
+            alt?: string;
+            _type: 'image';
+          };
+          image?: {
+            asset?: SanityImageAssetReference;
+            media?: unknown;
+            hotspot?: SanityImageHotspot;
+            crop?: SanityImageCrop;
+            alt?: string;
+            _type: 'image';
+          };
+          ctas?: Array<{
+            label?: string;
+            href?: string;
+            _key: string;
+          }>;
+          notes?: Array<{
+            label?: string;
+            body?: string;
+            _key: string;
+          }>;
+        };
+        mission?: {
+          eyebrow?: string;
+          statement?: string;
+          tagline?: string;
+        };
+        visionStatement?: {
+          eyebrow?: string;
+          statement?: string;
+          tagline?: string;
+        };
+        programs?: {
+          eyebrow?: string;
+          showEyebrow?: boolean;
+          title?: string;
+          allLabel?: string;
+          cardLabel?: string;
+          items?: Array<{
+            title?: string;
+            slug?: Slug;
+            summary?: string;
+            glyph?: string;
+            icon?: {
+              asset?: SanityImageAssetReference;
+              media?: unknown;
+              hotspot?: SanityImageHotspot;
+              crop?: SanityImageCrop;
+              alt?: string;
+              _type: 'image';
+            };
+            tone?:
+              | 'earth-700'
+              | 'green-500'
+              | 'green-600'
+              | 'green-700'
+              | 'red-500'
+              | 'saffron-400'
+              | 'saffron-500';
+            _key: string;
+          }>;
+        };
+        values?: {
+          eyebrow?: string;
+          showEyebrow?: boolean;
+          title?: string;
+          items?: Array<{
+            order?: number;
+            name?: string;
+            description?: string;
+            icon?: {
+              asset?: SanityImageAssetReference;
+              media?: unknown;
+              hotspot?: SanityImageHotspot;
+              crop?: SanityImageCrop;
+              _type: 'image';
+            };
+            image?: {
+              asset?: SanityImageAssetReference;
+              media?: unknown;
+              hotspot?: SanityImageHotspot;
+              crop?: SanityImageCrop;
+              alt?: string;
+              _type: 'image';
+            };
+            _key: string;
+          }>;
+        };
+        originStory?: {
+          eyebrow?: string;
+          title?: string;
+          paragraphs?: Array<string>;
+          readMoreLabel?: string;
+          href?: string;
+          timeline?: Array<{
+            date?: string;
+            body?: string;
+            _key: string;
+          }>;
+        };
+        events?: {
+          eyebrow?: string;
+          title?: string;
+          description?: string;
+          allEventsLabel?: string;
+          href?: string;
+          flyers?: Array<{
+            image?: {
+              asset?: SanityImageAssetReference;
+              media?: unknown;
+              hotspot?: SanityImageHotspot;
+              crop?: SanityImageCrop;
+              alt?: string;
+              _type: 'image';
+            };
+            href?: string;
+            _key: string;
+          }>;
+        };
+        knowYourRights?: {
+          eyebrow?: string;
+          title?: string;
+          description?: string;
+          videos?: Array<{
+            title?: string;
+            url?: string;
+            _key: string;
+          }>;
+        };
+        vision?: {
+          eyebrow?: string;
+          title?: string;
+          description?: string;
+          ctaLabel?: string;
+          href?: string;
+          items?: Array<string>;
+        };
+        membership?: {
+          eyebrow?: string;
+          title?: string;
+          description?: string;
+          href?: string;
+          joinLabel?: string;
+          badge?: string;
+          cadence?: string;
+          tiers?: Array<{
+            label?: string;
+            annualDues?: number;
+            _key: string;
+          }>;
+        };
+      };
+      documents: null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'mediaGallery';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        title?: string;
+        intro?: string;
+        videosTitle?: string;
+        videosIntro?: string;
+        videos?: Array<{
+          title?: string;
+          url?: string;
+          _key: string;
+        }>;
+      };
+      documents: null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'membershipPage';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        eyebrow?: string;
+        title?: string;
+        lead?: string;
+        fallbackLabel?: string;
+        seoTitle?: string;
+        seoDescription?: string;
+      };
+      documents: null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'program';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        title?: string;
+        slug?: Slug;
+        order?: number;
+        tone?:
+          | 'earth-700'
+          | 'green-500'
+          | 'green-600'
+          | 'green-700'
+          | 'red-500'
+          | 'saffron-400'
+          | 'saffron-500';
+        summary?: string;
+        image?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          _type: 'image';
+        };
+        body?: string;
+        helpsWith?: Array<string>;
+        whatToBring?: string;
+        walkInClinic?: {
+          schedule?: string;
+          bookingUrl?: string;
+          address?: string;
+        };
+        useHomeVideos?: boolean;
+        videos?: Array<{
+          title?: string;
+          url?: string;
+          _key: string;
+        }>;
+      };
+      documents: null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'programsPage';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        eyebrow?: string;
+        title?: string;
+        lead?: string;
+        cardLabel?: string;
+        backLabel?: string;
+        programLabel?: string;
+        videosTitle?: string;
+        documentsTitle?: string;
+        documentsIntro?: string;
+        helpsTitle?: string;
+        bringTitle?: string;
+        clinicLabel?: string;
+        bookingLabel?: string;
+        clinicNote?: string;
+        seoTitle?: string;
+        seoDescription?: string;
+      };
+      documents: null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'sanity.fileAsset';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        originalFilename?: string;
+        label?: string;
+        title?: string;
+        description?: string;
+        altText?: string;
+        sha1hash?: string;
+        extension?: string;
+        mimeType?: string;
+        size?: number;
+        assetId?: string;
+        uploadId?: string;
+        path?: string;
+        url?: string;
+        source?: SanityAssetSourceData;
+      };
+      documents: null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'sanity.imageAsset';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        originalFilename?: string;
+        label?: string;
+        title?: string;
+        description?: string;
+        altText?: string;
+        sha1hash?: string;
+        extension?: string;
+        mimeType?: string;
+        size?: number;
+        assetId?: string;
+        uploadId?: string;
+        path?: string;
+        url?: string;
+        metadata?: SanityImageMetadata;
+        source?: SanityAssetSourceData;
+      };
+      documents: null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'siteStats';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        visits?: number;
+      };
+      documents: null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'storiesPage';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        eyebrow?: string;
+        title?: string;
+        lead?: string;
+        seoTitle?: string;
+        seoDescription?: string;
+      };
+      documents: null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'story';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        title?: string;
+        slug?: Slug;
+        excerpt?: string;
+        showFullStory?: boolean;
+        body?: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: 'span';
+            _key: string;
+          }>;
+          style?: 'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal';
+          listItem?: 'bullet' | 'number';
+          markDefs?: Array<{
+            href?: string;
+            _type: 'link';
+            _key: string;
+          }>;
+          level?: number;
+          _type: 'block';
+          _key: string;
+        }>;
+        publishedAt?: string;
+        authorName?: string;
+        coverImage?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          alt?: string;
+          _type: 'image';
+        };
+      };
+      documents: null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'volunteerPage';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        eyebrow?: string;
+        title?: string;
+        lead?: string;
+        note?: string;
+        actionLabel?: string;
+        actionHref?: string;
+        seoTitle?: string;
+        seoDescription?: string;
+      };
+      documents: null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'annualReportsPage';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        eyebrow?: string;
+        title?: string;
+        openLabel?: string;
+        emptyMessage?: string;
+        seoTitle?: string;
+        seoDescription?: string;
+        documents?: Array<{
+          title?: string;
+          file?: DocumentLinkFile;
+          href?: string;
+          _type: 'documentLink';
+          _key: string;
+        }>;
+      };
+      documents: Array<{
+        _key: string;
+        title: string | null;
+        href: string | null;
+        url: string | null;
+      }> | null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'bylawsPage';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        eyebrow?: string;
+        title?: string;
+        openLabel?: string;
+        emptyMessage?: string;
+        seoTitle?: string;
+        seoDescription?: string;
+        documents?: Array<{
+          title?: string;
+          file?: DocumentLinkFile;
+          href?: string;
+          _type: 'documentLink';
+          _key: string;
+        }>;
+      };
+      documents: Array<{
+        _key: string;
+        title: string | null;
+        href: string | null;
+        url: string | null;
+      }> | null;
+    }
+  | {
+      page: {
+        _id: string;
+        _type: 'financialsPage';
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        eyebrow?: string;
+        title?: string;
+        openLabel?: string;
+        emptyMessage?: string;
+        seoTitle?: string;
+        seoDescription?: string;
+        documents?: Array<{
+          title?: string;
+          file?: DocumentLinkFile;
+          href?: string;
+          _type: 'documentLink';
+          _key: string;
+        }>;
+      };
+      documents: Array<{
+        _key: string;
+        title: string | null;
+        href: string | null;
+        url: string | null;
+      }> | null;
+    }
+  | null;

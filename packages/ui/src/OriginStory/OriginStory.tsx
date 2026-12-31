@@ -14,16 +14,11 @@ export interface OriginStoryProps {
   readMoreLabel?: string;
 }
 
-const DEFAULT_PARAGRAPHS: ReadonlyArray<string> = [
-  'ECLA started in conversations between Ethiopian Angelenos who saw their neighbors falling through the cracks — language barriers at the DMV, parents unsure how to enroll a child, elders missing benefits they qualified for.',
-  "On September 28, 2019, those conversations became a town hall. By the end of the meeting, eleven volunteers had been elected to a founding board. Six months later, the pandemic arrived — and ECLA's first major work became bilingual health panels for community members navigating COVID in their second language.",
-];
-
 export function OriginStory({
   timeline,
   title = 'Built by neighbors, in a town hall.',
   eyebrow = 'Our story',
-  paragraphs = DEFAULT_PARAGRAPHS,
+  paragraphs = [],
   readMoreHref = '/about',
   readMoreLabel = 'Read the full history',
 }: OriginStoryProps) {
@@ -38,28 +33,32 @@ export function OriginStory({
               {p}
             </p>
           ))}
-          <Link href={readMoreHref} className={styles.linkReset}>
-            <Button variant="secondary">{readMoreLabel}</Button>
-          </Link>
+          {readMoreHref && readMoreLabel && (
+            <Link href={readMoreHref} className={styles.linkReset}>
+              <Button variant="secondary">{readMoreLabel}</Button>
+            </Link>
+          )}
         </div>
-        <ol className={styles.timeline}>
-          <div className={styles.line} aria-hidden="true" />
-          {timeline.map((entry, i) => {
-            const isLast = i === timeline.length - 1;
-            return (
-              <li key={i} className={styles.entry}>
-                <span
-                  className={`${styles.dot} ${isLast ? styles.dotLast : ''}`}
-                  aria-hidden="true"
-                />
-                <div className={styles.entryBody}>
-                  <div className={styles.entryDate}>{entry.date}</div>
-                  <p className={styles.entryText}>{entry.body}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+        {timeline.length > 0 && (
+          <ol className={styles.timeline}>
+            <div className={styles.line} aria-hidden="true" />
+            {timeline.map((entry, i) => {
+              const isLast = i === timeline.length - 1;
+              return (
+                <li key={i} className={styles.entry}>
+                  <span
+                    className={`${styles.dot} ${isLast ? styles.dotLast : ''}`}
+                    aria-hidden="true"
+                  />
+                  <div className={styles.entryBody}>
+                    <div className={styles.entryDate}>{entry.date}</div>
+                    <p className={styles.entryText}>{entry.body}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        )}
       </div>
     </section>
   );

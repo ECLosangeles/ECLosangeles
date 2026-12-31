@@ -1,43 +1,48 @@
 import type { Metadata } from 'next';
 import { Eyebrow, MembershipBlock } from '@eclosangeles/ui';
 import { BloomerangWidget } from '@/components/BloomerangWidget';
-import { getMembershipDetails } from '@/lib/content';
+import { getMembershipDetails, getPage, pageMetadata, getContact } from '@/lib/content';
 import styles from './page.module.css';
 
 const MEMBERSHIP_WIDGET_SRC =
   'https://s3-us-west-2.amazonaws.com/bloomerang-public-cdn/ethiopiancommunitylosangelesecla/.widget-js/34817.js';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { duesSentence } = await getMembershipDetails();
-  return {
-    title: 'Membership',
-    description: `Members vote on board elections, get a say in priorities, and help fund every program ECLA runs. ${duesSentence}`,
-  };
+  const [metadata, { duesSentence }] = await Promise.all([
+    pageMetadata('membershipPage'),
+    getMembershipDetails(true),
+  ]);
+  return { ...metadata, description: `${metadata.description} ${duesSentence}` };
 }
 
 export default async function MembershipPage() {
-  const { tiers, cadence } = await getMembershipDetails();
+  const [page, contact, membership] = await Promise.all([
+    getPage('membershipPage'),
+    getContact(),
+    getMembershipDetails(),
+  ]);
   return (
     <>
       <main className={styles.intro}>
         <div className={styles.introInner}>
-          <Eyebrow>Become a member</Eyebrow>
-          <h1 className={styles.title}>Join ECLA. Help shape what we do next.</h1>
-          <p className={styles.lead}>
-            Members vote on board elections, get a say in priorities, and help fund every program
-            ECLA runs. Annual dues — and that&apos;s it.
-          </p>
+          <Eyebrow>{page.eyebrow}</Eyebrow>
+          <h1 className={styles.title}>{page.title}</h1>
+          {page.lead && <p className={styles.lead}>{page.lead}</p>}
           <BloomerangWidget
             src={MEMBERSHIP_WIDGET_SRC}
-            fallbackLabel="The membership form couldn't load."
+            email={contact.email}
+            fallbackLabel={page.fallbackLabel}
           />
         </div>
       </main>
       {/* The signup form is right above, so these cards are a price summary
           rather than another call to action. */}
       <MembershipBlock
-        tiers={tiers}
-        cadence={cadence}
+        tiers={membership.tiers}
+        cadence={membership.cadence}
+        title={membership.title}
+        eyebrow={membership.eyebrow}
+        description={membership.description}
         showJoinCta={false}
         showRecommendedTag={false}
       />

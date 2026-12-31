@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Eyebrow } from '@eclosangeles/ui';
 import styles from './ComingSoonPage.module.css';
 
@@ -8,6 +9,8 @@ export interface ComingSoonPageProps {
   lead?: string;
   /** The dashed placeholder note. */
   note: string;
+  actionLabel?: string;
+  actionHref?: string;
 }
 
 /**
@@ -18,7 +21,14 @@ export interface ComingSoonPageProps {
  * and these pages are reachable from the live nav, so a visitor who lands here
  * needs to be told the section is coming rather than see a blank column.
  */
-export function ComingSoonPage({ eyebrow, title, lead, note }: ComingSoonPageProps) {
+export function ComingSoonPage({
+  eyebrow,
+  title,
+  lead,
+  note,
+  actionLabel,
+  actionHref,
+}: ComingSoonPageProps) {
   return (
     <main className={styles.main}>
       <div className={styles.intro}>
@@ -26,7 +36,16 @@ export function ComingSoonPage({ eyebrow, title, lead, note }: ComingSoonPagePro
         <h1 className={styles.title}>{title}</h1>
         {lead && <p className={styles.lead}>{lead}</p>}
       </div>
-      <p className={styles.empty}>{note}</p>
+      {(note || (actionLabel && actionHref)) && (
+        <div className={styles.empty}>
+          {note}
+          {actionLabel && actionHref && (
+            <div>
+              <Link href={actionHref}>{actionLabel} →</Link>
+            </div>
+          )}
+        </div>
+      )}
     </main>
   );
 }

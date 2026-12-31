@@ -1,35 +1,22 @@
-import type { Metadata } from 'next';
 import { EventsRail, Eyebrow } from '@eclosangeles/ui';
-import { getHomePageContent } from '@/lib/content';
+import { getHomePageContent, getPage, pageMetadata } from '@/lib/content';
 import styles from './page.module.css';
 
-export const metadata: Metadata = {
-  title: 'Events',
-  description:
-    'Coffee mornings, book signings, festivals, conferences, galas — community life happens in person.',
-};
+export const generateMetadata = () => pageMetadata('eventsPage');
 
 export default async function EventsPage() {
-  const { events } = await getHomePageContent();
+  const [{ events }, page] = await Promise.all([getHomePageContent(), getPage('eventsPage')]);
 
   return (
     <>
       <main className={styles.main}>
         <div className={styles.intro}>
-          <Eyebrow>{events.eyebrow}</Eyebrow>
-          <h1 className={styles.title}>{events.title}</h1>
-          <p className={styles.lead}>{events.description}</p>
+          <Eyebrow>{page.eyebrow || events.eyebrow}</Eyebrow>
+          <h1 className={styles.title}>{page.title || events.title}</h1>
+          <p className={styles.lead}>{page.lead || events.description}</p>
         </div>
       </main>
-      <EventsRail
-        flyers={events.flyers}
-        title="All upcoming and recurring events"
-        eyebrow={events.eyebrow}
-        description={events.description}
-        allEventsHref="/events"
-        allEventsLabel={events.allEventsLabel}
-        showHeader={false}
-      />
+      <EventsRail flyers={events.flyers} showHeader={false} />
     </>
   );
 }

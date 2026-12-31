@@ -1,47 +1,41 @@
-import type { Metadata } from 'next';
 import { Eyebrow, PlaceholderBanner } from '@eclosangeles/ui';
-import { CONTACT } from '@/lib/content';
+import { getContact, getPage, pageMetadata } from '@/lib/content';
 import { ContactForm } from './ContactForm';
 import styles from './page.module.css';
 
-export const metadata: Metadata = {
-  title: 'Contact',
-  description: `Get in touch with ECLA — by email, phone, or in person at ${CONTACT.street}, Los Angeles.`,
-};
+export const generateMetadata = () => pageMetadata('contactPage');
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const [page, contact] = await Promise.all([getPage('contactPage'), getContact()]);
   return (
     <main className={styles.main}>
       <div className={styles.inner}>
         <PlaceholderBanner message="This is a preview. Form submissions are not delivered yet — they're mocked." />
-        <Eyebrow>Get in touch</Eyebrow>
-        <h1 className={styles.title}>Reach the people behind ECLA.</h1>
-        <p className={styles.lead}>
-          Drop in during walk-in hours, send an email, or use the form below. Real-person replies go
-          out within a couple of business days.
-        </p>
+        <Eyebrow>{page.eyebrow}</Eyebrow>
+        <h1 className={styles.title}>{page.title}</h1>
+        {page.lead && <p className={styles.lead}>{page.lead}</p>}
 
         <div className={styles.layout}>
-          <ContactForm />
+          <ContactForm copy={page} />
           <aside className={styles.aside}>
-            <h2 className={styles.asideTitle}>By phone &amp; email</h2>
+            <h2 className={styles.asideTitle}>{page.contactTitle}</h2>
             <p className={styles.asideRow}>
-              <span className={styles.asideLabel}>Phone</span>
-              <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
+              <span className={styles.asideLabel}>{page.phoneLabel}</span>
+              <a href={contact.phoneHref}>{contact.phone}</a>
             </p>
             <p className={styles.asideRow}>
-              <span className={styles.asideLabel}>Email</span>
-              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+              <span className={styles.asideLabel}>{page.emailLabel}</span>
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
             </p>
-            <h2 className={`${styles.asideTitle} ${styles.asideTitleSpaced}`}>In person</h2>
+            <h2 className={`${styles.asideTitle} ${styles.asideTitleSpaced}`}>
+              {page.addressTitle}
+            </h2>
             <p className={styles.asideAddress}>
-              {CONTACT.street}
+              {contact.street}
               <br />
-              {CONTACT.cityStateZip}
+              {contact.cityStateZip}
             </p>
-            <p className={styles.asideNote}>
-              Walk-in immigration clinic: Tuesdays, 10 AM – 2 PM. Other programs by appointment.
-            </p>
+            {page.hours && <p className={styles.asideNote}>{page.hours}</p>}
           </aside>
         </div>
       </div>

@@ -34,11 +34,26 @@ export const story = defineType({
       validation: (rule) => rule.required().max(280),
     }),
     defineField({
+      name: 'showFullStory',
+      title: 'Link to the full story',
+      type: 'boolean',
+      initialValue: false,
+      description:
+        'Leave off for a summary only. Enable after replacing any placeholder text and confirming permission to publish.',
+    }),
+    defineField({
       name: 'body',
       title: 'Body',
       type: 'array',
       of: [{type: 'block'}],
       description: 'The full story.',
+      validation: (rule) =>
+        rule.custom(
+          (value, {document}) =>
+            !document?.showFullStory ||
+            Boolean(value?.length) ||
+            'Add the full story before enabling the link.',
+        ),
     }),
     defineField({
       name: 'publishedAt',

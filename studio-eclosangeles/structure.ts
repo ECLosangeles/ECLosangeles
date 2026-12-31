@@ -1,4 +1,5 @@
 import type {StructureResolver} from 'sanity/structure'
+import {pageLocations} from './schemaTypes/pages'
 
 /**
  * Document types that are singletons. They are managed through explicit list
@@ -6,6 +7,7 @@ import type {StructureResolver} from 'sanity/structure'
  * can't spawn duplicates that the website's fixed-id queries would then miss.
  */
 export const SINGLETON_TYPES = new Set<string>([
+  ...Object.keys(pageLocations),
   'homePage',
   'boardPage',
   'mediaGallery',
@@ -28,22 +30,17 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title('Content')
     .items([
-      S.listItem()
-        .title('Home Page')
-        .id('homePage')
-        .child(S.document().schemaType('homePage').documentId('homePage').title('Home Page')),
-
-      S.listItem()
-        .title('Our Board')
-        .id('boardPage')
-        .child(S.document().schemaType('boardPage').documentId('boardPage').title('Our Board')),
-
-      S.listItem()
-        .title('Media Gallery')
-        .id('mediaGallery')
-        .child(
-          S.document().schemaType('mediaGallery').documentId('mediaGallery').title('Media Gallery'),
-        ),
+      ...Object.entries({
+        homePage: {title: 'Home Page'},
+        boardPage: {title: 'Our Board'},
+        mediaGallery: {title: 'Media Gallery'},
+        ...pageLocations,
+      }).map(([id, {title}]) =>
+        S.listItem()
+          .title(title)
+          .id(id)
+          .child(S.document().schemaType(id).documentId(id).title(title)),
+      ),
 
       S.divider(),
 

@@ -116,6 +116,12 @@ export const program = defineType({
           description: 'e.g. "Tuesdays, 10 AM – 2 PM"',
         }),
         defineField({
+          name: 'bookingUrl',
+          title: 'Optional appointment link',
+          type: 'url',
+          validation: (rule) => rule.uri({scheme: ['https']}),
+        }),
+        defineField({
           name: 'address',
           title: 'Address',
           type: 'text',
@@ -125,7 +131,19 @@ export const program = defineType({
       ],
     }),
     defineField({
+      name: 'useHomeVideos',
+      title: 'Use the Home Page videos',
+      type: 'boolean',
+      description:
+        'Immigration Services uses Home Page → Know Your Rights by default. Turn this off to use only this program’s own videos.',
+    }),
+    defineField({
       name: 'videos',
+      hidden: ({document}) =>
+        Boolean(
+          document?.useHomeVideos ??
+          (document?.slug as {current?: string} | undefined)?.current === 'immigration',
+        ),
       title: 'Videos',
       type: 'array',
       of: [

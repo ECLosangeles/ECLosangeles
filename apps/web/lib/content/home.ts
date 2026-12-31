@@ -214,9 +214,17 @@ export async function getHomePageContent(): Promise<HomePageContent> {
   return toHomePageContent(data, programs);
 }
 
-export async function getMembershipDetails() {
-  const { data } = await sanityFetch({ query: HOME_PAGE_QUERY, stega: false });
-  return membershipDetails(data?.membership);
+export async function getMembershipDetails(metadataOnly = false) {
+  const { data }: { data: HOME_PAGE_QUERY_RESULT } = await sanityFetch({
+    query: HOME_PAGE_QUERY,
+    ...(metadataOnly ? { stega: false } : {}),
+  });
+  return {
+    ...membershipDetails(data?.membership ?? null),
+    title: data?.membership?.title ?? undefined,
+    eyebrow: data?.membership?.eyebrow ?? undefined,
+    description: data?.membership?.description ?? undefined,
+  };
 }
 
 export interface AboutContent {
@@ -262,6 +270,7 @@ export async function getProgramsContent(): Promise<HomePageContent['programs']>
   return {
     eyebrow: str(data?.programs?.eyebrow),
     title: str(data?.programs?.title),
+    cardLabel: data?.programs?.cardLabel ?? undefined,
     items: programs,
   };
 }
