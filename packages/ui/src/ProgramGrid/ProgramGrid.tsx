@@ -11,6 +11,8 @@ export interface ProgramGridProps {
   eyebrow?: string;
   /** Show the "All Programs" link in the header */
   showSeeAll?: boolean;
+  allLabel?: string;
+  cardLabel?: string;
   linkPrefix?: string;
 }
 
@@ -19,6 +21,8 @@ export function ProgramGrid({
   title = 'Programs',
   eyebrow,
   showSeeAll = true,
+  allLabel = 'All Programs',
+  cardLabel,
   linkPrefix = '',
 }: ProgramGridProps) {
   return (
@@ -31,13 +35,13 @@ export function ProgramGrid({
           </div>
           {showSeeAll && (
             <Link href={`${linkPrefix}/programs`} className={styles.seeAll}>
-              All Programs <span aria-hidden="true">›</span>
+              {allLabel} <span aria-hidden="true">›</span>
             </Link>
           )}
         </header>
         <div className={styles.grid}>
           {programs.map((p) => (
-            <ProgramCard key={p.slug} program={p} linkPrefix={linkPrefix} />
+            <ProgramCard key={p.slug} program={p} cardLabel={cardLabel} linkPrefix={linkPrefix} />
           ))}
         </div>
       </div>

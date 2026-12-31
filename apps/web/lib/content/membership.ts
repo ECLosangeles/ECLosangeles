@@ -1,9 +1,6 @@
-/**
- * Annual membership dues — the one copy the site reads.
- *
- * Shown as price cards on the home and membership pages, and in the membership
- * page's search description. The first tier is the highlighted one.
- */
+import type { HOME_PAGE_QUERY_RESULT } from '../sanity/sanity.types';
+
+/** The current published rates remain the fallback until tiers are configured. */
 export interface MembershipTier {
   label: string;
   /** US dollars per year */
@@ -15,11 +12,19 @@ export const MEMBERSHIP_TIERS: ReadonlyArray<MembershipTier> = [
   { label: 'Retired', annualDues: 60 },
 ];
 
-/** The tiers as the price cards display them. */
-export const MEMBERSHIP_CARDS = MEMBERSHIP_TIERS.map((tier) => ({
-  label: tier.label,
-  price: `$${tier.annualDues}`,
-}));
+export function membershipDetails(section: NonNullable<HOME_PAGE_QUERY_RESULT>['membership']) {
+  const entries = (section?.tiers ?? []).flatMap(({ label, annualDues }) =>
+    label && annualDues && annualDues > 0 ? [{ label, annualDues }] : [],
+  );
+  const tiers = entries.length ? entries : MEMBERSHIP_TIERS;
+  return {
+    tiers: tiers.map((tier) => ({ label: tier.label, price: `$${tier.annualDues}` })),
+    duesSentence: membershipDuesSentence(tiers),
+    cadence: section?.cadence ?? undefined,
+    joinLabel: section?.joinLabel ?? undefined,
+    badge: section?.badge ?? undefined,
+  };
+}
 
 /** "Regular memberships are $120/year, retired memberships $60/year." */
 export function membershipDuesSentence(

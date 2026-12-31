@@ -1,3 +1,4 @@
+import {videoList} from './videoList'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
 const linkField = defineField({
@@ -51,9 +52,27 @@ export const homePage = defineType({
           description: 'Optional phrase highlighted at the end of the hero title.',
         }),
         defineField({name: 'lead', title: 'Lead', type: 'text', rows: 3}),
-        defineField({name: 'welcomeChip', title: 'Welcome Chip', type: 'string'}),
+        // Keep retired fields in the schema so existing documents remain editable.
+        defineField({name: 'welcomeChip', hidden: true, type: 'string'}),
+        defineField({
+          name: 'photo',
+          title: 'Featured photo',
+          type: 'image',
+          description:
+            'Leave empty to use the current framed photo. Adjust the hotspot to position a new photo.',
+          options: {hotspot: true},
+          fields: [
+            defineField({
+              name: 'alt',
+              title: 'Alt text',
+              type: 'string',
+              validation: (rule) => rule.required(),
+            }),
+          ],
+        }),
         defineField({
           name: 'image',
+          hidden: true,
           title: 'Image',
           type: 'image',
           options: {hotspot: true},
@@ -76,6 +95,7 @@ export const homePage = defineType({
         }),
         defineField({
           name: 'notes',
+          hidden: true,
           title: 'Highlight Notes',
           type: 'array',
           of: [
@@ -114,8 +134,7 @@ export const homePage = defineType({
     defineField({
       name: 'visionStatement',
       title: 'Vision',
-      description:
-        'The formal vision statement. Shown in the rotating statement block next to the mission — not to be confused with the "Vision Section" lower down, which is the roadmap strip.',
+      description: 'Shown in the rotating statement block next to the mission.',
       type: 'object',
       fields: [
         defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string'}),
@@ -131,13 +150,37 @@ export const homePage = defineType({
     defineField({
       name: 'programs',
       title: 'Programs Section',
+      description:
+        'Edit the individual cards, summaries, photos and display order under Programs in the main menu.',
       type: 'object',
       fields: [
-        defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string'}),
+        defineField({
+          name: 'eyebrow',
+          title: 'Label above the heading on What we do',
+          type: 'string',
+        }),
+        defineField({
+          name: 'showEyebrow',
+          title: 'Also show this label on the home page',
+          type: 'boolean',
+        }),
         defineField({name: 'title', title: 'Title', type: 'string'}),
+        defineField({
+          name: 'allLabel',
+          placeholder: 'All Programs',
+          title: 'All programs link text',
+          type: 'string',
+        }),
+        defineField({
+          name: 'cardLabel',
+          placeholder: 'Learn More',
+          title: 'Card link text',
+          type: 'string',
+        }),
         defineField({
           name: 'items',
           title: 'Program Cards',
+          hidden: true,
           type: 'array',
           of: [
             defineArrayMember({
@@ -199,7 +242,16 @@ export const homePage = defineType({
       title: 'Values Section',
       type: 'object',
       fields: [
-        defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string'}),
+        defineField({
+          name: 'eyebrow',
+          title: 'Label above the heading on About us',
+          type: 'string',
+        }),
+        defineField({
+          name: 'showEyebrow',
+          title: 'Also show this label on the home page',
+          type: 'boolean',
+        }),
         defineField({name: 'title', title: 'Title', type: 'string'}),
         defineField({
           name: 'items',
@@ -209,11 +261,23 @@ export const homePage = defineType({
             defineArrayMember({
               type: 'object',
               fields: [
-                defineField({name: 'order', title: 'Order', type: 'number'}),
+                defineField({
+                  name: 'order',
+                  title: 'Default icon number',
+                  type: 'number',
+                  description: 'Use 1 to 8 for a built-in icon. Drag the cards to set their order.',
+                }),
                 defineField({name: 'name', title: 'Name', type: 'string'}),
                 defineField({name: 'description', title: 'Description', type: 'text', rows: 2}),
                 defineField({
+                  name: 'icon',
+                  title: 'Custom icon (optional)',
+                  type: 'image',
+                  options: {hotspot: true},
+                }),
+                defineField({
                   name: 'image',
+                  hidden: true,
                   title: 'Image',
                   type: 'image',
                   options: {hotspot: true},
@@ -221,7 +285,7 @@ export const homePage = defineType({
                 }),
               ],
               preview: {
-                select: {title: 'name', subtitle: 'description', media: 'image'},
+                select: {title: 'name', subtitle: 'description', media: 'icon'},
               },
             }),
           ],
@@ -230,6 +294,7 @@ export const homePage = defineType({
     }),
     defineField({
       name: 'originStory',
+      hidden: true,
       title: 'Origin Story',
       type: 'object',
       fields: [
@@ -314,37 +379,12 @@ export const homePage = defineType({
         defineField({name: 'eyebrow', title: 'Eyebrow', type: 'string'}),
         defineField({name: 'title', title: 'Title', type: 'string'}),
         defineField({name: 'description', title: 'Description', type: 'text', rows: 2}),
-        defineField({
-          name: 'videos',
-          title: 'YouTube Videos',
-          type: 'array',
-          of: [
-            defineArrayMember({
-              type: 'object',
-              fields: [
-                defineField({
-                  name: 'title',
-                  title: 'Video Title',
-                  type: 'string',
-                  validation: (rule) => rule.required(),
-                }),
-                defineField({
-                  name: 'url',
-                  title: 'YouTube URL',
-                  type: 'url',
-                  validation: (rule) => rule.required(),
-                }),
-              ],
-              preview: {
-                select: {title: 'title', subtitle: 'url'},
-              },
-            }),
-          ],
-        }),
+        videoList,
       ],
     }),
     defineField({
       name: 'vision',
+      hidden: true,
       title: 'Vision Section',
       type: 'object',
       fields: [
@@ -365,6 +405,46 @@ export const homePage = defineType({
         defineField({name: 'title', title: 'Title', type: 'string'}),
         defineField({name: 'description', title: 'Description', type: 'text', rows: 2}),
         linkField,
+        defineField({
+          name: 'joinLabel',
+          placeholder: 'Join Now',
+          title: 'Join button text',
+          type: 'string',
+        }),
+        defineField({
+          name: 'badge',
+          placeholder: 'Most popular',
+          title: 'First card badge',
+          type: 'string',
+        }),
+        defineField({
+          name: 'cadence',
+          placeholder: '/ per year',
+          title: 'Price suffix',
+          type: 'string',
+        }),
+        defineField({
+          name: 'tiers',
+          title: 'Annual membership dues',
+          type: 'array',
+          description:
+            'Displayed on the home and membership pages. Keep amounts in sync with the separate Bloomerang payment form. Leave empty for Regular ($120) and Retired ($60).',
+          of: [
+            defineArrayMember({
+              type: 'object',
+              fields: [
+                defineField({name: 'label', type: 'string', validation: (rule) => rule.required()}),
+                defineField({
+                  name: 'annualDues',
+                  title: 'Annual dues in dollars',
+                  type: 'number',
+                  validation: (rule) => rule.required().positive(),
+                }),
+              ],
+              preview: {select: {title: 'label', subtitle: 'annualDues'}},
+            }),
+          ],
+        }),
       ],
     }),
   ],

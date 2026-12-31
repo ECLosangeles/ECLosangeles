@@ -1,24 +1,25 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
-/**
- * A photo gallery for a past event, listed under Events → Gallery of Events.
- *
- * This is the type editors will touch most: adding photos after an event is
- * the whole reason the site has a CMS. A gallery with no photos yet is valid —
- * its page still renders with a "photos coming soon" note, so a gallery can be
- * created before the pictures arrive without the nav pointing at a dead end.
- */
+/** Albums keep their original links and are combined by year on the website. */
 export const eventGallery = defineType({
   name: 'eventGallery',
-  title: 'Event Gallery',
+  title: 'Event Album',
   type: 'document',
   fields: [
     defineField({
       name: 'title',
       title: 'Title',
       type: 'string',
-      description: 'Shown as the page heading and in the Events menu.',
+      description: 'The name of the event or album.',
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'year',
+      title: 'Gallery year',
+      type: 'number',
+      description:
+        'All photos for a year appear together. The original four albums belong to 2022.',
+      validation: (rule) => rule.required().integer().min(1000).max(9999),
     }),
     defineField({
       name: 'slug',
@@ -26,8 +27,14 @@ export const eventGallery = defineType({
       type: 'slug',
       options: {source: 'title', maxLength: 96},
       description:
-        "The gallery's web address. Changing this breaks any link already shared — avoid it once a gallery is public.",
-      validation: (rule) => rule.required(),
+        'Optional individual album link. Keep existing links unchanged. Four-digit years are reserved for combined galleries.',
+      validation: (rule) =>
+        rule.custom(
+          (slug) =>
+            !slug?.current ||
+            !/^\d{4}$/.test(slug.current) ||
+            'Use the album name here. Years have their own pages.',
+        ),
     }),
     defineField({
       name: 'date',
@@ -50,6 +57,13 @@ export const eventGallery = defineType({
       description:
         'Controls the order galleries appear in. Newest first. Unrelated to the display date above.',
       initialValue: () => new Date().toISOString(),
+    }),
+    defineField({
+      name: 'cover',
+      title: 'Album cover (optional)',
+      type: 'image',
+      description:
+        'Pick a photo from the asset library for the year preview. By default a photo from the middle of this album is used.',
     }),
     defineField({
       name: 'images',
@@ -88,9 +102,9 @@ export const eventGallery = defineType({
     },
   ],
   preview: {
-    select: {title: 'title', subtitle: 'date', media: 'images.0'},
-    prepare({title, subtitle, media}) {
-      return {title, subtitle: subtitle || 'No date set', media}
+    select: {title: 'title', year: 'year', date: 'date', media: 'images.0'},
+    prepare({title, year, date, media}) {
+      return {title, subtitle: String(year || date || '2022'), media}
     },
   },
 })

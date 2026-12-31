@@ -4,7 +4,7 @@ import { CONTACT, TIMELINE, getAboutContent } from '@/lib/content';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-  title: 'About',
+  title: 'About us',
   description:
     'ECLA is a 501(c)(3) civic nonprofit founded in 2019 by an eleven-member volunteer board, serving Ethiopian families across Greater Los Angeles.',
 };
@@ -18,7 +18,7 @@ export default async function AboutPage() {
     <>
       <main className={styles.main}>
         <div className={styles.intro}>
-          <Eyebrow>About ECLA</Eyebrow>
+          <Eyebrow>About us</Eyebrow>
           <h1 className={styles.title}>
             Eleven volunteers. One town hall. A community that needed a neighbor.
           </h1>

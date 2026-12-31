@@ -1,12 +1,17 @@
+import { initialMediaGallery } from '@eclosangeles/content-schema';
+import { getYouTubeEmbedUrl } from '@eclosangeles/ui';
 import {
   EVENT_GALLERIES_QUERY,
   EVENT_GALLERY_QUERY,
-  EVENT_GALLERY_SLUGS_QUERY,
+  GALLERY_YEARS_QUERY,
+  MEDIA_GALLERY_QUERY,
 } from '../sanity/queries';
 import { fetchStatic } from '../sanity/fetchStatic';
 import type {
   EVENT_GALLERIES_QUERY_RESULT,
   EVENT_GALLERY_QUERY_RESULT,
+  GALLERY_YEARS_QUERY_RESULT,
+  MEDIA_GALLERY_QUERY_RESULT,
 } from '../sanity/sanity.types';
 import { sanityFetch } from '../sanity/live';
 
@@ -22,69 +27,91 @@ export interface GalleryImage {
   lqip?: string;
 }
 
-/** A gallery as shown in a list: no photos, just how many there are. */
-export interface EventGallerySummary {
-  slug: string;
-  title: string;
-  /** Human-readable date as the client gave it (not parsed) */
-  date?: string;
-  description?: string;
-  imageCount: number;
+export async function getMediaGallery() {
+  const { data }: { data: MEDIA_GALLERY_QUERY_RESULT } = await sanityFetch({
+    query: MEDIA_GALLERY_QUERY,
+  });
+  return {
+    title: data?.title || initialMediaGallery.title,
+    intro: data ? data.intro : initialMediaGallery.intro,
+    videosTitle: data?.videosTitle || initialMediaGallery.videosTitle,
+    videosIntro: data?.videosIntro,
+    videos: (data?.videos ?? []).flatMap(({ _key, title, url }) =>
+      title && url && getYouTubeEmbedUrl(url) ? [{ _key, title, url }] : [],
+    ),
+  };
 }
 
-export interface EventGallery extends Omit<EventGallerySummary, 'imageCount'> {
-  images: ReadonlyArray<GalleryImage>;
+function years(albums: { year: number }[]) {
+  return [...new Set(albums.map((album) => album.year))].sort((a, b) => b - a);
 }
 
-/**
- * Photo galleries for past events, listed under Events → Gallery of Events.
- *
- * A gallery with no photos yet still gets a page showing a "photos coming soon"
- * note, so the nav never points at a dead end while the pictures are collected.
- */
-export async function getEventGalleries(): Promise<ReadonlyArray<EventGallerySummary>> {
+/** The navigation needs only years, never the full photo collection. */
+export async function getGalleryYears() {
+  const { data } = await sanityFetch({ query: GALLERY_YEARS_QUERY });
+  return years(data);
+}
+
+export function groupAlbums(albums: EVENT_GALLERIES_QUERY_RESULT) {
+  return years(albums).map((year) => {
+    const entries = albums.filter((album) => album.year === year);
+    const photos = entries.flatMap((album) => album.photos ?? []).filter(Boolean);
+    const covers = entries.flatMap((album) => {
+      const refs = album.photos ?? [];
+      const cover = album.cover || refs[Math.floor(refs.length / 2)];
+      return cover ? [cover] : [];
+    });
+    return {
+      year,
+      covers: [...new Set(covers)].slice(0, 4),
+      imageCount: new Set(photos).size,
+    };
+  });
+}
+
+export async function getEventGalleries() {
   const { data } = await sanityFetch({ query: EVENT_GALLERIES_QUERY });
-
-  return ((data ?? []) as EVENT_GALLERIES_QUERY_RESULT)
-    .filter((gallery) => gallery.slug && gallery.title)
-    .map((gallery) => ({
-      slug: gallery.slug!,
-      title: gallery.title!,
-      ...(gallery.date ? { date: gallery.date } : {}),
-      ...(gallery.description ? { description: gallery.description } : {}),
-      imageCount: gallery.imageCount ?? 0,
-    }));
+  return groupAlbums(data);
 }
 
-/** Build-time only — see `fetchStatic`. */
-export async function getEventGallerySlugs(): Promise<ReadonlyArray<string>> {
-  const slugs = await fetchStatic<Array<string | null>>(EVENT_GALLERY_SLUGS_QUERY);
-  return slugs.filter((slug): slug is string => Boolean(slug));
+/** Both the combined years and previously shared album links stay routable. */
+export async function getEventGallerySlugs() {
+  const albums = await fetchStatic<GALLERY_YEARS_QUERY_RESULT>(GALLERY_YEARS_QUERY);
+  const slugs = albums.flatMap((album) => (album.slug ? [album.slug] : []));
+  return [...new Set([...years(albums).map(String), ...slugs])];
 }
 
-export async function findGalleryBySlug(slug: string): Promise<EventGallery | undefined> {
-  const { data } = await sanityFetch({ query: EVENT_GALLERY_QUERY, params: { slug } });
-  const gallery = data as EVENT_GALLERY_QUERY_RESULT;
+export function galleryImages(albums: EVENT_GALLERY_QUERY_RESULT) {
+  const images = new Map<string, GalleryImage>();
+  for (const album of albums) {
+    for (const image of album.images ?? []) {
+      if (!image.url || !image.width || !image.height || images.has(image.url)) continue;
+      images.set(image.url, {
+        src: image.url,
+        alt: image.alt || album.title || '',
+        caption: image.caption || undefined,
+        width: image.width,
+        height: image.height,
+        lqip: image.lqip || undefined,
+      });
+    }
+  }
+  return [...images.values()];
+}
 
-  if (!gallery?.slug || !gallery.title) return undefined;
+export async function findGalleryBySlug(slug: string) {
+  const year = /^\d{4}$/.test(slug) ? Number(slug) : null;
+  const { data }: { data: EVENT_GALLERY_QUERY_RESULT } = await sanityFetch({
+    query: EVENT_GALLERY_QUERY,
+    params: { slug, year },
+  });
+  const first = data[0];
+  if (!first) return undefined;
 
   return {
-    slug: gallery.slug,
-    title: gallery.title,
-    ...(gallery.date ? { date: gallery.date } : {}),
-    ...(gallery.description ? { description: gallery.description } : {}),
-    // A photo with no URL means a broken asset reference; skipping it beats
-    // rendering an <Image> that will 404. Dimensions are required by next/image,
-    // so anything missing them is skipped too.
-    images: (gallery.images ?? [])
-      .filter((image) => image.url && image.width && image.height)
-      .map((image) => ({
-        src: image.url!,
-        alt: image.alt ?? '',
-        ...(image.caption ? { caption: image.caption } : {}),
-        width: image.width!,
-        height: image.height!,
-        ...(image.lqip ? { lqip: image.lqip } : {}),
-      })),
+    title: year ? slug : first.title || slug,
+    date: year ? null : first.date,
+    description: year ? null : first.description,
+    images: galleryImages(data),
   };
 }

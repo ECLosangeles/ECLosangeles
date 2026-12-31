@@ -1,0 +1,81 @@
+.main {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-5) var(--space-9);
+}
+
+.title {
+  font-size: clamp(36px, 5vw, var(--text-h1-size));
+  line-height: 1.15;
+  margin: 0;
+}
+
+.intro {
+  max-width: var(--container-narrow);
+  margin: var(--space-4) 0 0;
+  font-size: var(--text-lead-size);
+  color: var(--fg-2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-7);
+}
+
+.card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  overflow-wrap: anywhere;
+}
+
+.portrait {
+  display: grid;
+  place-items: center;
+  width: 136px;
+  height: 136px;
+  margin-bottom: var(--space-5);
+  border-radius: 50%;
+  background: var(--green-800);
+  color: var(--fg-on-inverse);
+  font: 700 var(--text-h2-size) var(--font-display);
+}
+
+.name {
+  margin: 0;
+  font-size: var(--text-h3-size);
+  line-height: 1.25;
+}
+
+.role {
+  margin: var(--space-2) 0 0;
+  font-weight: 700;
+  color: var(--red-700);
+}
+
+.bio {
+  margin: var(--space-4) 0 0;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+@media (max-width: 600px) {
+  .main {
+    padding: var(--space-7) var(--space-4);
+  }
+
+  .grid {
+    margin-top: var(--space-5);
+  }
+
+  .card {
+    padding: var(--space-5);
+  }
+
+  .portrait {
+    width: 104px;
+    height: 104px;
+  }
+}

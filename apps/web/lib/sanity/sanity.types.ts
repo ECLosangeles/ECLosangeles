@@ -99,10 +99,18 @@ export type EventGallery = {
   _updatedAt: string;
   _rev: string;
   title?: string;
+  year?: number;
   slug?: Slug;
   date?: string;
   description?: string;
   publishedAt?: string;
+  cover?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: 'image';
+  };
   images?: Array<{
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -155,6 +163,47 @@ export type Program = {
   }>;
 };
 
+export type MediaGallery = {
+  _id: string;
+  _type: 'mediaGallery';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  intro?: string;
+  videosTitle?: string;
+  videosIntro?: string;
+  videos?: Array<{
+    title?: string;
+    url?: string;
+    _key: string;
+  }>;
+};
+
+export type BoardPage = {
+  _id: string;
+  _type: 'boardPage';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  intro?: string;
+  members?: Array<{
+    name?: string;
+    role?: string;
+    bio?: string;
+    photo?: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: 'image';
+    };
+    _type: 'member';
+    _key: string;
+  }>;
+};
+
 export type HomePage = {
   _id: string;
   _type: 'homePage';
@@ -168,6 +217,14 @@ export type HomePage = {
     titleEmphasis?: string;
     lead?: string;
     welcomeChip?: string;
+    photo?: {
+      asset?: SanityImageAssetReference;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      alt?: string;
+      _type: 'image';
+    };
     image?: {
       asset?: SanityImageAssetReference;
       media?: unknown;
@@ -199,7 +256,10 @@ export type HomePage = {
   };
   programs?: {
     eyebrow?: string;
+    showEyebrow?: boolean;
     title?: string;
+    allLabel?: string;
+    cardLabel?: string;
     items?: Array<{
       title?: string;
       slug?: Slug;
@@ -226,11 +286,19 @@ export type HomePage = {
   };
   values?: {
     eyebrow?: string;
+    showEyebrow?: boolean;
     title?: string;
     items?: Array<{
       order?: number;
       name?: string;
       description?: string;
+      icon?: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        _type: 'image';
+      };
       image?: {
         asset?: SanityImageAssetReference;
         media?: unknown;
@@ -296,6 +364,14 @@ export type HomePage = {
     title?: string;
     description?: string;
     href?: string;
+    joinLabel?: string;
+    badge?: string;
+    cadence?: string;
+    tiers?: Array<{
+      label?: string;
+      annualDues?: number;
+      _key: string;
+    }>;
   };
 };
 
@@ -405,6 +481,8 @@ export type AllSanitySchemaTypes =
   | Slug
   | EventGallery
   | Program
+  | MediaGallery
+  | BoardPage
   | HomePage
   | SanityImagePaletteSwatch
   | SanityImagePalette
@@ -417,23 +495,22 @@ export type AllSanitySchemaTypes =
 
 // Source: ../apps/web/lib/sanity/queries.ts
 // Variable: HOME_PAGE_QUERY
-// Query: *[_type == "homePage" && _id == "homePage"][0]{    hero{      tagline,      title,      titleEmphasis,      lead,      welcomeChip,      ctas[]{label, href},      image{        alt,        "url": asset->url,        "width": asset->metadata.dimensions.width,        "height": asset->metadata.dimensions.height      }    },    mission{eyebrow, statement, tagline},    visionStatement{eyebrow, statement, tagline},    // Only the section heading. The program cards themselves still come from    // the repo — the detail pages need fields the CMS has no home for yet.    programs{eyebrow, title},    values{      eyebrow,      title,      // Value images exist in the schema but the UI does not render them,      // so they are deliberately not fetched.      items[]{order, name, description}    },    events{      eyebrow,      title,      description,      allEventsLabel,      href,      flyers[]{        href,        image{          alt,          "url": asset->url,          "width": asset->metadata.dimensions.width,          "height": asset->metadata.dimensions.height        }      }    },    knowYourRights{      eyebrow,      title,      description,      videos[]{title, url}    },    // The roadmap strip lower down the page — NOT the formal vision statement,    // which lives in `visionStatement` above.    vision{eyebrow, title, description, ctaLabel, href, items},    membership{eyebrow, title, description, href}  }
+// Query: *[_type == "homePage" && _id == "homePage"][0]{    hero{      tagline,      title,      titleEmphasis,      lead,      ctas[]{label, href},      photo{alt, asset, crop, hotspot}    },    mission{eyebrow, statement, tagline},    visionStatement{eyebrow, statement, tagline},    programs{eyebrow, showEyebrow, title, allLabel, cardLabel},    values{      eyebrow,      showEyebrow,      title,      items[]{order, name, description, icon{asset, crop, hotspot}}    },    events{      eyebrow,      title,      description,      allEventsLabel,      href,      flyers[]{        href,        image{          alt,          "url": asset->url,          "width": asset->metadata.dimensions.width,          "height": asset->metadata.dimensions.height        }      }    },    knowYourRights{      eyebrow,      title,      description,      videos[]{title, url}    },    membership{eyebrow, title, description, href, joinLabel, badge, cadence, tiers[]{label, annualDues}}  }
 export type HOME_PAGE_QUERY_RESULT = {
   hero: {
     tagline: string | null;
     title: string | null;
     titleEmphasis: string | null;
     lead: string | null;
-    welcomeChip: string | null;
     ctas: Array<{
       label: string | null;
       href: string | null;
     }> | null;
-    image: {
+    photo: {
       alt: string | null;
-      url: string | null;
-      width: number | null;
-      height: number | null;
+      asset: SanityImageAssetReference | null;
+      crop: SanityImageCrop | null;
+      hotspot: SanityImageHotspot | null;
     } | null;
   } | null;
   mission: {
@@ -448,15 +525,24 @@ export type HOME_PAGE_QUERY_RESULT = {
   } | null;
   programs: {
     eyebrow: string | null;
+    showEyebrow: boolean | null;
     title: string | null;
+    allLabel: string | null;
+    cardLabel: string | null;
   } | null;
   values: {
     eyebrow: string | null;
+    showEyebrow: boolean | null;
     title: string | null;
     items: Array<{
       order: number | null;
       name: string | null;
       description: string | null;
+      icon: {
+        asset: SanityImageAssetReference | null;
+        crop: SanityImageCrop | null;
+        hotspot: SanityImageHotspot | null;
+      } | null;
     }> | null;
   } | null;
   events: {
@@ -484,19 +570,18 @@ export type HOME_PAGE_QUERY_RESULT = {
       url: string | null;
     }> | null;
   } | null;
-  vision: {
-    eyebrow: string | null;
-    title: string | null;
-    description: string | null;
-    ctaLabel: string | null;
-    href: string | null;
-    items: Array<string> | null;
-  } | null;
   membership: {
     eyebrow: string | null;
     title: string | null;
     description: string | null;
     href: string | null;
+    joinLabel: string | null;
+    badge: string | null;
+    cadence: string | null;
+    tiers: Array<{
+      label: string | null;
+      annualDues: number | null;
+    }> | null;
   } | null;
 } | null;
 
@@ -572,25 +657,65 @@ export type PROGRAM_QUERY_RESULT = {
 } | null;
 
 // Source: ../apps/web/lib/sanity/queries.ts
-// Variable: EVENT_GALLERIES_QUERY
-// Query: *[_type == "eventGallery" && defined(slug.current)] | order(publishedAt desc){    "slug": slug.current,    title,    date,    description,    "imageCount": count(images)  }
-export type EVENT_GALLERIES_QUERY_RESULT = Array<{
-  slug: string | null;
+// Variable: BOARD_PAGE_QUERY
+// Query: *[_type == "boardPage" && _id == "boardPage"][0]{    title, intro, members[]{_key, name, role, bio, photo{asset, crop, hotspot}}  }
+export type BOARD_PAGE_QUERY_RESULT = {
   title: string | null;
-  date: string | null;
-  description: string | null;
-  imageCount: number | null;
+  intro: string | null;
+  members: Array<{
+    _key: string;
+    name: string | null;
+    role: string | null;
+    bio: string | null;
+    photo: {
+      asset: SanityImageAssetReference | null;
+      crop: SanityImageCrop | null;
+      hotspot: SanityImageHotspot | null;
+    } | null;
+  }> | null;
+} | null;
+
+// Source: ../apps/web/lib/sanity/queries.ts
+// Variable: MEDIA_GALLERY_QUERY
+// Query: *[_type == "mediaGallery" && _id == "mediaGallery"][0]{    title, intro, videosTitle, videosIntro, videos[]{_key, title, url}  }
+export type MEDIA_GALLERY_QUERY_RESULT = {
+  title: string | null;
+  intro: string | null;
+  videosTitle: string | null;
+  videosIntro: string | null;
+  videos: Array<{
+    _key: string;
+    title: string | null;
+    url: string | null;
+  }> | null;
+} | null;
+
+// Source: ../apps/web/lib/sanity/queries.ts
+// Variable: GALLERY_YEARS_QUERY
+// Query: *[_type == "eventGallery"]{"year": coalesce(year, 2022), "slug": slug.current}
+export type GALLERY_YEARS_QUERY_RESULT = Array<{
+  year: number | 2022;
+  slug: string | null;
+}>;
+
+// Source: ../apps/web/lib/sanity/queries.ts
+// Variable: EVENT_GALLERIES_QUERY
+// Query: *[_type == "eventGallery"] | order(publishedAt desc){    "year": coalesce(year, 2022),    "photos": images[].asset._ref,    "cover": cover.asset._ref  }
+export type EVENT_GALLERIES_QUERY_RESULT = Array<{
+  year: number | 2022;
+  photos: Array<string | null> | null;
+  cover: string | null;
 }>;
 
 // Source: ../apps/web/lib/sanity/queries.ts
 // Variable: EVENT_GALLERY_QUERY
-// Query: *[_type == "eventGallery" && slug.current == $slug][0]{    "slug": slug.current,    title,    date,    description,    images[]{      alt,      caption,      "url": asset->url,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "lqip": asset->metadata.lqip    }  }
-export type EVENT_GALLERY_QUERY_RESULT = {
-  slug: string | null;
+// Query: *[_type == "eventGallery" && (coalesce(year, 2022) == $year || slug.current == $slug)]    | order(publishedAt desc){    title,    date,    description,    images[]{      _key,      alt,      caption,      "url": asset->url,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "lqip": asset->metadata.lqip    }  }
+export type EVENT_GALLERY_QUERY_RESULT = Array<{
   title: string | null;
   date: string | null;
   description: string | null;
   images: Array<{
+    _key: string;
     alt: string | null;
     caption: string | null;
     url: string | null;
@@ -598,17 +723,12 @@ export type EVENT_GALLERY_QUERY_RESULT = {
     height: number | null;
     lqip: string | null;
   }> | null;
-} | null;
+}>;
 
 // Source: ../apps/web/lib/sanity/queries.ts
 // Variable: PROGRAM_SLUGS_QUERY
 // Query: *[_type == "program" && defined(slug.current)].slug.current
 export type PROGRAM_SLUGS_QUERY_RESULT = Array<string | null>;
-
-// Source: ../apps/web/lib/sanity/queries.ts
-// Variable: EVENT_GALLERY_SLUGS_QUERY
-// Query: *[_type == "eventGallery" && defined(slug.current)].slug.current
-export type EVENT_GALLERY_SLUGS_QUERY_RESULT = Array<string | null>;
 
 // Source: ../apps/web/lib/sanity/queries.ts
 // Variable: STORIES_QUERY

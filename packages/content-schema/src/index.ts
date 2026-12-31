@@ -135,3 +135,5 @@ export interface TimelineEntry {
   /** The narrative for this timeline entry */
   body: string;
 }
+
+export { initialBoard, initialMediaGallery, previousSiteVisits } from './defaults';

@@ -11,14 +11,14 @@
  */
 
 export const NAV_COPY = {
-  about: 'About',
+  about: 'About us',
   board: 'Our board',
   annualReports: 'Annual reports',
   bylaws: 'Bylaws',
   financials: 'Financials',
   programs: 'What we do',
   mediaGallery: 'Media Gallery',
-  events: 'Events',
+  events: 'Current events',
   videos: 'Videos',
   donate: 'Donate',
   membership: 'Become a member',

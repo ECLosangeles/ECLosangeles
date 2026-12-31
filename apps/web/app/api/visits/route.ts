@@ -1,3 +1,4 @@
+import { previousSiteVisits } from '@eclosangeles/content-schema';
 import { NextResponse } from 'next/server';
 import { writeClient } from '@/lib/sanity/writeClient';
 
@@ -13,6 +14,11 @@ import { writeClient } from '@/lib/sanity/writeClient';
  * counter hides itself rather than showing a wrong or frozen number.
  */
 const STATS_ID = 'siteStats';
+
+// Keep the historical total separate from the incrementing Sanity field.
+// Repeated reads, deployments and rollbacks never write the offset.
+const total = (visits?: number | null) =>
+  NextResponse.json({ visits: previousSiteVisits + (visits ?? 0) });
 
 /** Never cached: a counter read from a cache is a counter that stops moving. */
 export const dynamic = 'force-dynamic';
@@ -33,7 +39,7 @@ export async function GET() {
       { id: STATS_ID },
       { cache: 'no-store' },
     );
-    return NextResponse.json({ visits: visits ?? 0 });
+    return total(visits);
   } catch (error) {
     console.error('Reading the visit counter failed:', error);
     return NextResponse.json({ error: 'Could not read the visit count.' }, { status: 500 });
@@ -41,6 +47,14 @@ export async function GET() {
 }
 
 export async function POST() {
+  if (
+    process.env.NODE_ENV === 'development' ||
+    process.env.VERCEL_ENV === 'preview' ||
+    process.env.VISIT_COUNTER_READ_ONLY === 'true'
+  ) {
+    return GET();
+  }
+
   if (!writeClient) return unavailable();
 
   try {
@@ -55,7 +69,7 @@ export async function POST() {
       .inc({ visits: 1 })
       .commit<{ visits?: number }>();
 
-    return NextResponse.json({ visits: updated.visits ?? 0 });
+    return total(updated.visits);
   } catch (error) {
     console.error('Incrementing the visit counter failed:', error);
     return NextResponse.json({ error: 'Could not count this visit.' }, { status: 500 });

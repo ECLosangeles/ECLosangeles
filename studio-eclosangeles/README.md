@@ -116,13 +116,13 @@ need setting to point at something else.
 Without this, published edits do not appear on the live site until the next
 deploy: pages are statically generated and cached indefinitely.
 
-| Field   | Value                                                    |
-| ------- | -------------------------------------------------------- |
-| URL     | `https://<site>/api/revalidate`                          |
-| Dataset | `production`                                             |
-| Trigger | Create, Update, Delete                                   |
-| Filter  | `_type in ["homePage","program","eventGallery","story"]` |
-| Secret  | the same string as `SANITY_REVALIDATE_SECRET`            |
+| Field   | Value                                                                               |
+| ------- | ----------------------------------------------------------------------------------- |
+| URL     | `https://<site>/api/revalidate`                                                     |
+| Dataset | `production`                                                                        |
+| Trigger | Create, Update, Delete                                                              |
+| Filter  | `_type in ["homePage","program","eventGallery","boardPage","mediaGallery","story"]` |
+| Secret  | the same string as `SANITY_REVALIDATE_SECRET`                                       |
 
 **4. `SITE_ORIGIN` repository variable** — GitHub → Settings → Secrets and
 variables → Actions → Variables. Set it to the deployed site's URL so the
@@ -144,9 +144,26 @@ Content types live in [`schemaTypes/`](./schemaTypes):
   > `homePage-en` / `homePage-am` documents and the Document
   > Internationalization plugin are gone; the seed script deletes the leftovers.
 
+  The featured photo, value icons and membership tiers use the current design
+  and rates until an editor supplies replacements. Membership prices shown on
+  the two pages share the same tiers. The separate Bloomerang form controls
+  actual charges.
+
 - **Program** (`program`) — one per program area. Drives the cards on the home
   page and `/programs`, its own detail page, and the navigation menu.
-- **Event Gallery** (`eventGallery`) — photos from a past event.
+- **Our Board** (`boardPage`) — a single page with an ordered list of profiles.
+  The three initial profiles appear in Studio and on the website until the first
+  publish. Drag profiles to reorder, or add one with a name and role. A square
+  portrait replaces the initials when uploaded. Clearing the published list
+  removes all profiles.
+- **Media Gallery** (`mediaGallery`) — page title, introduction and YouTube videos.
+  The videos link appears after adding a playable video.
+- **Event Albums** (`eventGallery`) — upload photos and set the gallery year.
+  The four original albums default to 2022 until edited. Albums with the same
+  year are combined automatically at `/events/gallery/<year>`. Old links
+  still work. The slug is optional for new albums.
+- **Site Stats** (`siteStats`) — keeps the new site's visit count. The footer
+  includes 17,000 earlier visits. Do not add those visits to the stored count.
 - **Story** (`story`) — a community story shown on `/stories`.
 
 New types appear in the Studio automatically unless they are given their own

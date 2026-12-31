@@ -11,6 +11,7 @@ export interface MemberCardProps {
   /** Where the join button links. Omit to drop the button — e.g. on a page
    *  that already shows the signup form. */
   joinHref?: string;
+  joinLabel?: string;
   /** Badge shown on the primary card. Omit to drop the badge. */
   recommendedLabel?: string;
 }
@@ -21,6 +22,7 @@ export function MemberCard({
   cadence,
   primary,
   joinHref,
+  joinLabel = 'Join Now',
   recommendedLabel,
 }: MemberCardProps) {
   return (
@@ -37,7 +39,7 @@ export function MemberCard({
         <div className={styles.cta}>
           <Link href={joinHref} className={styles.linkReset}>
             <Button variant={primary ? 'outlineLight' : 'outline'} size="md">
-              Join Now
+              {joinLabel}
             </Button>
           </Link>
         </div>

@@ -18,6 +18,9 @@ export interface MembershipBlockProps {
   eyebrow?: string;
   description?: string;
   joinHref?: string;
+  joinLabel?: string;
+  badge?: string;
+  cadence?: string;
   /** Set false where the page already shows the signup form, so the cards
    *  don't offer a button that links back to the page you are on. */
   showJoinCta?: boolean;
@@ -31,6 +34,9 @@ export function MembershipBlock({
   eyebrow = 'Membership',
   description = 'Members vote on board elections, get a say in priorities, and help fund every program ECLA runs.',
   joinHref = '/membership',
+  joinLabel,
+  badge = 'Most popular',
+  cadence = '/ per year',
   showJoinCta = true,
   showRecommendedTag = true,
 }: MembershipBlockProps) {
@@ -48,10 +54,11 @@ export function MembershipBlock({
               key={tier.label}
               label={tier.label}
               price={tier.price}
-              cadence="/ per year"
+              cadence={cadence}
+              joinLabel={joinLabel}
               primary={index === 0}
               joinHref={showJoinCta ? joinHref : undefined}
-              recommendedLabel={index === 0 && showRecommendedTag ? 'Most popular' : undefined}
+              recommendedLabel={index === 0 && showRecommendedTag ? badge : undefined}
             />
           ))}
         </div>

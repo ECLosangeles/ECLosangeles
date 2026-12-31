@@ -34,9 +34,9 @@ export default async function EventGalleryPage({ params }: { params: Promise<{ s
     <main className={styles.main}>
       <div className={styles.inner}>
         <Link href="/events/gallery" className={styles.back}>
-          ← Gallery of Events
+          ← Media gallery
         </Link>
-        <Eyebrow>Gallery</Eyebrow>
+        <Eyebrow color="var(--green-700)">Photos</Eyebrow>
         <h1 className={styles.title}>{gallery.title}</h1>
         {gallery.date && <p className={styles.date}>{gallery.date}</p>}
         {gallery.description && <p className={styles.lead}>{gallery.description}</p>}
@@ -70,9 +70,7 @@ export default async function EventGalleryPage({ params }: { params: Promise<{ s
         ) : (
           /* The page ships before the photos do — say so plainly rather than
              showing an empty grid. */
-          <p className={styles.empty}>
-            Photos from this event are being collected. Check back soon.
-          </p>
+          <p className={styles.empty}>Photos are being collected. Check back soon.</p>
         )}
       </div>
     </main>

@@ -17,6 +17,7 @@ const TONE_VAR: Record<Program['tone'], string> = {
 export interface ProgramCardProps {
   program: Pick<Program, 'slug' | 'title' | 'tone' | 'summary' | 'imageSrc' | 'imageAlt'>;
   linkPrefix?: string;
+  cardLabel?: string;
 }
 
 /**
@@ -24,7 +25,11 @@ export interface ProgramCardProps {
  * program without a photo gets a band in its tone colour in the photo's place,
  * so every card in a row keeps the same shape.
  */
-export function ProgramCard({ program, linkPrefix = '' }: ProgramCardProps) {
+export function ProgramCard({
+  program,
+  linkPrefix = '',
+  cardLabel = 'Learn More',
+}: ProgramCardProps) {
   return (
     <Link
       href={`${linkPrefix}/programs/${program.slug}`}
@@ -46,7 +51,7 @@ export function ProgramCard({ program, linkPrefix = '' }: ProgramCardProps) {
         <h3 className={styles.title}>{program.title}</h3>
         <p className={styles.summary}>{program.summary}</p>
         <span className={styles.cta}>
-          Learn More <span aria-hidden="true">›</span>
+          {cardLabel} <span aria-hidden="true">›</span>
         </span>
       </div>
     </Link>

@@ -6,7 +6,7 @@ import { Suspense } from 'react';
 import { SiteHeader } from '@/components/SiteHeader';
 import { VisitCounter } from '@/components/VisitCounter';
 import { VisualEditingBridge } from '@/components/VisualEditingBridge';
-import { CONTACT, getEventGalleries, getPrograms } from '@/lib/content';
+import { CONTACT, getGalleryYears, getMediaGallery, getPrograms } from '@/lib/content';
 import { FOOTER_COPY, NAV_COPY } from '@/lib/site-copy';
 import { SanityLive } from '@/lib/sanity/live';
 import './globals.css';
@@ -55,7 +55,11 @@ async function buildNav(): Promise<{
   nav: ReadonlyArray<HeaderNavItem>;
   programLinks: ReadonlyArray<{ label: string; href: string }>;
 }> {
-  const [programs, galleries] = await Promise.all([getPrograms(), getEventGalleries()]);
+  const [programs, years, media] = await Promise.all([
+    getPrograms(),
+    getGalleryYears(),
+    getMediaGallery(),
+  ]);
 
   // Shared by the header menu and the footer's Programs column.
   const programLinks = programs.map((program) => ({
@@ -84,18 +88,14 @@ async function buildNav(): Promise<{
     {
       key: 'events',
       label: NAV_COPY.mediaGallery,
-      href: '/events',
+      href: '/events/gallery',
       children: [
-        {
-          label: NAV_COPY.events,
-          href: '/events/gallery',
-          // Each past-event gallery gets its own entry in the side flyout.
-          children: galleries.map((gallery) => ({
-            label: gallery.title,
-            href: `/events/gallery/${gallery.slug}`,
-          })),
-        },
-        { label: NAV_COPY.videos, href: '/events/videos' },
+        ...years.map((year) => ({
+          label: String(year),
+          href: `/events/gallery/${year}`,
+        })),
+        ...(media.videos.length ? [{ label: NAV_COPY.videos, href: '/events/videos' }] : []),
+        { label: NAV_COPY.events, href: '/events' },
       ],
     },
     { key: 'donate', label: NAV_COPY.donate, href: '/donate', cta: true },

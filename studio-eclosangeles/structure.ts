@@ -5,11 +5,16 @@ import type {StructureResolver} from 'sanity/structure'
  * items below and hidden from the generic "create new document" list so editors
  * can't spawn duplicates that the website's fixed-id queries would then miss.
  */
-export const SINGLETON_TYPES = new Set<string>(['homePage', 'siteStats'])
+export const SINGLETON_TYPES = new Set<string>([
+  'homePage',
+  'boardPage',
+  'mediaGallery',
+  'siteStats',
+])
 
 // Types that get their own list item below, so they shouldn't also appear in
 // the auto-generated document type list at the bottom.
-const HIDDEN_TYPES = new Set<string>(['homePage', 'program', 'eventGallery', 'story', 'siteStats'])
+const HIDDEN_TYPES = new Set<string>([...SINGLETON_TYPES, 'program', 'eventGallery', 'story'])
 
 /**
  * The Home Page is a single entry the editor opens directly.
@@ -28,6 +33,18 @@ export const structure: StructureResolver = (S) =>
         .id('homePage')
         .child(S.document().schemaType('homePage').documentId('homePage').title('Home Page')),
 
+      S.listItem()
+        .title('Our Board')
+        .id('boardPage')
+        .child(S.document().schemaType('boardPage').documentId('boardPage').title('Our Board')),
+
+      S.listItem()
+        .title('Media Gallery')
+        .id('mediaGallery')
+        .child(
+          S.document().schemaType('mediaGallery').documentId('mediaGallery').title('Media Gallery'),
+        ),
+
       S.divider(),
 
       S.listItem()
@@ -40,12 +57,15 @@ export const structure: StructureResolver = (S) =>
         ),
 
       S.listItem()
-        .title('Event Galleries')
+        .title('Event Albums')
         .schemaType('eventGallery')
         .child(
           S.documentTypeList('eventGallery')
-            .title('Event Galleries')
-            .defaultOrdering([{field: 'publishedAt', direction: 'desc'}]),
+            .title('Event Albums')
+            .defaultOrdering([
+              {field: 'year', direction: 'desc'},
+              {field: 'publishedAt', direction: 'desc'},
+            ]),
         ),
 
       S.listItem()

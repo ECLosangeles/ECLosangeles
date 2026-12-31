@@ -1,4 +1,6 @@
 import type { Program, Value } from '@eclosangeles/content-schema';
+import { membershipDetails } from './membership';
+import { urlFor } from '../sanity/image';
 import { getPrograms } from './programs';
 import { HOME_PAGE_QUERY } from '../sanity/queries';
 import type { HOME_PAGE_QUERY_RESULT } from '../sanity/sanity.types';
@@ -19,9 +21,8 @@ export interface HomePageContent {
     title: string;
     titleEmphasis: string;
     lead: string;
-    welcomeChip: string;
-    imageSrc: string;
-    imageAlt: string;
+    imageSrc?: string;
+    imageAlt?: string;
     ctas: ReadonlyArray<{ label: string; href: string }>;
   };
   /** Mission and vision, rotated through by the home page slider */
@@ -33,6 +34,8 @@ export interface HomePageContent {
   programs: {
     eyebrow: string;
     title: string;
+    allLabel?: string;
+    cardLabel?: string;
     items: ReadonlyArray<Program>;
   };
   values: {
@@ -49,17 +52,12 @@ export interface HomePageContent {
     flyers: ReadonlyArray<{ imageSrc: string; imageAlt?: string; href?: string }>;
   };
   knowYourRights: {
+    eyebrow?: string;
+    title?: string;
+    description?: string;
     videos: ReadonlyArray<{ title: string; url: string }>;
   };
-  vision: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    ctaLabel: string;
-    href: string;
-    items: ReadonlyArray<string>;
-  };
-  membership: {
+  membership: ReturnType<typeof membershipDetails> & {
     eyebrow: string;
     title: string;
     description: string;
@@ -74,10 +72,6 @@ type CmsHomePage = NonNullable<HOME_PAGE_QUERY_RESULT>;
 
 /**
  * Builds the mission/vision slider.
- *
- * Reads `visionStatement`, not `vision` — the latter is the roadmap strip
- * further down the page and holds completely different copy. Conflating the two
- * silently drops this slide.
  *
  * A statement with no body is skipped: an empty slide is worse than one fewer.
  */
@@ -117,9 +111,11 @@ function toValues(page: CmsHomePage): ReadonlyArray<Value> {
   return items
     .filter((item) => item.name)
     .map((item, index) => {
-      // `order` sets the value's place in the list; fall back to document order.
+      // The original artwork stays with its value when an editor drags it.
       const order = item.order ?? index + 1;
-      const iconSrc = VALUE_ICONS[order - 1];
+      const iconSrc = item.icon?.asset
+        ? urlFor(item.icon).width(500).height(524).fit('crop').url()
+        : VALUE_ICONS[order - 1];
 
       return {
         order,
@@ -149,21 +145,26 @@ function toHomePageContent(page: CmsHomePage, programs: ReadonlyArray<Program>):
       title: str(page.hero?.title),
       titleEmphasis: str(page.hero?.titleEmphasis),
       lead: str(page.hero?.lead),
-      welcomeChip: str(page.hero?.welcomeChip),
-      imageSrc: str(page.hero?.image?.url),
-      imageAlt: str(page.hero?.image?.alt),
+      ...(page.hero?.photo?.asset
+        ? {
+            imageSrc: urlFor(page.hero.photo).width(1266).height(842).fit('crop').url(),
+            imageAlt: str(page.hero.photo.alt),
+          }
+        : {}),
       ctas: (page.hero?.ctas ?? [])
         .filter((cta) => cta.label && cta.href)
         .map((cta) => ({ label: cta.label!, href: cta.href! })),
     },
     statements: toStatements(page),
     programs: {
-      eyebrow: str(page.programs?.eyebrow),
+      eyebrow: page.programs?.showEyebrow ? str(page.programs.eyebrow) : '',
       title: str(page.programs?.title),
+      allLabel: page.programs?.allLabel ?? undefined,
+      cardLabel: page.programs?.cardLabel ?? undefined,
       items: programs,
     },
     values: {
-      eyebrow: str(page.values?.eyebrow),
+      eyebrow: page.values?.showEyebrow ? str(page.values.eyebrow) : '',
       title: str(page.values?.title),
       items: toValues(page),
     },
@@ -176,19 +177,15 @@ function toHomePageContent(page: CmsHomePage, programs: ReadonlyArray<Program>):
       flyers: toFlyers(page),
     },
     knowYourRights: {
+      title: page.knowYourRights?.title ?? undefined,
+      eyebrow: page.knowYourRights?.eyebrow ?? undefined,
+      description: page.knowYourRights?.description ?? undefined,
       videos: (page.knowYourRights?.videos ?? [])
         .filter((video) => video.title && video.url)
         .map((video) => ({ title: video.title!, url: video.url! })),
     },
-    vision: {
-      eyebrow: str(page.vision?.eyebrow),
-      title: str(page.vision?.title),
-      description: str(page.vision?.description),
-      ctaLabel: str(page.vision?.ctaLabel),
-      href: str(page.vision?.href),
-      items: page.vision?.items ?? [],
-    },
     membership: {
+      ...membershipDetails(page.membership),
       eyebrow: str(page.membership?.eyebrow),
       title: str(page.membership?.title),
       description: str(page.membership?.description),
@@ -215,6 +212,11 @@ export async function getHomePageContent(): Promise<HomePageContent> {
   }
 
   return toHomePageContent(data, programs);
+}
+
+export async function getMembershipDetails() {
+  const { data } = await sanityFetch({ query: HOME_PAGE_QUERY, stega: false });
+  return membershipDetails(data?.membership);
 }
 
 export interface AboutContent {

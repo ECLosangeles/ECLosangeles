@@ -17,26 +17,17 @@ export const HOME_PAGE_QUERY = defineQuery(`
       title,
       titleEmphasis,
       lead,
-      welcomeChip,
       ctas[]{label, href},
-      image{
-        alt,
-        "url": asset->url,
-        "width": asset->metadata.dimensions.width,
-        "height": asset->metadata.dimensions.height
-      }
+      photo{alt, asset, crop, hotspot}
     },
     mission{eyebrow, statement, tagline},
     visionStatement{eyebrow, statement, tagline},
-    // Only the section heading. The program cards themselves still come from
-    // the repo — the detail pages need fields the CMS has no home for yet.
-    programs{eyebrow, title},
+    programs{eyebrow, showEyebrow, title, allLabel, cardLabel},
     values{
       eyebrow,
+      showEyebrow,
       title,
-      // Value images exist in the schema but the UI does not render them,
-      // so they are deliberately not fetched.
-      items[]{order, name, description}
+      items[]{order, name, description, icon{asset, crop, hotspot}}
     },
     events{
       eyebrow,
@@ -60,10 +51,7 @@ export const HOME_PAGE_QUERY = defineQuery(`
       description,
       videos[]{title, url}
     },
-    // The roadmap strip lower down the page — NOT the formal vision statement,
-    // which lives in \`visionStatement\` above.
-    vision{eyebrow, title, description, ctaLabel, href, items},
-    membership{eyebrow, title, description, href}
+    membership{eyebrow, title, description, href, joinLabel, badge, cadence, tiers[]{label, annualDues}}
   }
 `);
 
@@ -102,29 +90,40 @@ export const PROGRAM_QUERY = defineQuery(`
   }
 `);
 
-/**
- * Galleries for the index page and the Events nav flyout.
- *
- * Only the photo count is fetched, not the photos — these lists show a count,
- * and a gallery can hold a lot of images.
- */
+export const BOARD_PAGE_QUERY = defineQuery(`
+  *[_type == "boardPage" && _id == "boardPage"][0]{
+    title, intro, members[]{_key, name, role, bio, photo{asset, crop, hotspot}}
+  }
+`);
+
+export const MEDIA_GALLERY_QUERY = defineQuery(`
+  *[_type == "mediaGallery" && _id == "mediaGallery"][0]{
+    title, intro, videosTitle, videosIntro, videos[]{_key, title, url}
+  }
+`);
+
+// All four original albums predate the required year field and belong to 2022.
+// publishedAt was only a sort key, including a placeholder date for the marathon.
+export const GALLERY_YEARS_QUERY = defineQuery(`
+  *[_type == "eventGallery"]{"year": coalesce(year, 2022), "slug": slug.current}
+`);
+
 export const EVENT_GALLERIES_QUERY = defineQuery(`
-  *[_type == "eventGallery" && defined(slug.current)] | order(publishedAt desc){
-    "slug": slug.current,
-    title,
-    date,
-    description,
-    "imageCount": count(images)
+  *[_type == "eventGallery"] | order(publishedAt desc){
+    "year": coalesce(year, 2022),
+    "photos": images[].asset._ref,
+    "cover": cover.asset._ref
   }
 `);
 
 export const EVENT_GALLERY_QUERY = defineQuery(`
-  *[_type == "eventGallery" && slug.current == $slug][0]{
-    "slug": slug.current,
+  *[_type == "eventGallery" && (coalesce(year, 2022) == $year || slug.current == $slug)]
+    | order(publishedAt desc){
     title,
     date,
     description,
     images[]{
+      _key,
       alt,
       caption,
       "url": asset->url,
@@ -141,10 +140,6 @@ export const EVENT_GALLERY_QUERY = defineQuery(`
  */
 export const PROGRAM_SLUGS_QUERY = defineQuery(`
   *[_type == "program" && defined(slug.current)].slug.current
-`);
-
-export const EVENT_GALLERY_SLUGS_QUERY = defineQuery(`
-  *[_type == "eventGallery" && defined(slug.current)].slug.current
 `);
 
 export const STORIES_QUERY = defineQuery(`

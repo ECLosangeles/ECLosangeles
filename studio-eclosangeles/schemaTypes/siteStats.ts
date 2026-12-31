@@ -1,3 +1,4 @@
+import {previousSiteVisits} from '../../packages/content-schema/src/defaults'
 import {defineField, defineType} from 'sanity'
 
 /**
@@ -15,9 +16,9 @@ export const siteStats = defineType({
   fields: [
     defineField({
       name: 'visits',
-      title: 'Visits',
+      title: 'Visits on the new site',
       type: 'number',
-      description: 'Total visits counted since the counter went live. Updated by the website.',
+      description: `The footer adds ${previousSiteVisits.toLocaleString('en-US')} visits from the previous site to this number.`,
       readOnly: true,
       initialValue: 0,
     }),
@@ -25,7 +26,10 @@ export const siteStats = defineType({
   preview: {
     select: {visits: 'visits'},
     prepare({visits}) {
-      return {title: 'Site Stats', subtitle: `${visits ?? 0} visits`}
+      return {
+        title: 'Site Stats',
+        subtitle: `${(previousSiteVisits + (visits ?? 0)).toLocaleString('en-US')} total visits`,
+      }
     },
   },
 })

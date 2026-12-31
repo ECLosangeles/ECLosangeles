@@ -11,12 +11,10 @@ interface FooterColumn {
 
 const DEFAULT_COLUMNS: ReadonlyArray<FooterColumn> = [
   {
-    title: 'About',
+    title: 'About us',
     links: [
-      { label: 'About us', href: '/about' },
+      { label: 'Who we are', href: '/about' },
       { label: 'Meet our board', href: '/about/board' },
-      { label: 'Volunteers', href: '/volunteer' },
-      { label: 'Our stories', href: '/stories' },
       { label: 'Annual reports', href: '/about/annual-reports' },
       { label: 'Bylaws', href: '/about/bylaws' },
       { label: 'Financials', href: '/about/financials' },
@@ -27,10 +25,8 @@ const DEFAULT_COLUMNS: ReadonlyArray<FooterColumn> = [
     links: [
       { label: 'Donate', href: '/donate' },
       { label: 'Become a member', href: '/membership' },
-      { label: 'Volunteer', href: '/volunteer' },
       { label: 'Current events', href: '/events' },
-      { label: 'Gallery of events', href: '/events/gallery' },
-      { label: 'Videos', href: '/events/videos' },
+      { label: 'Media gallery', href: '/events/gallery' },
     ],
   },
 ];

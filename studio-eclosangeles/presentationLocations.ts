@@ -13,6 +13,17 @@ export const locations: NonNullable<PresentationPluginOptions['resolve']>['locat
     locations: [{title: 'Home', href: '/'}],
   }),
 
+  boardPage: defineLocations({
+    locations: [{title: 'Our board', href: '/about/board'}],
+  }),
+
+  mediaGallery: defineLocations({
+    locations: [
+      {title: 'Media gallery', href: '/events/gallery'},
+      {title: 'Videos', href: '/events/videos'},
+    ],
+  }),
+
   program: defineLocations({
     select: {title: 'title', slug: 'slug.current'},
     resolve: (doc) => ({
@@ -25,11 +36,11 @@ export const locations: NonNullable<PresentationPluginOptions['resolve']>['locat
   }),
 
   eventGallery: defineLocations({
-    select: {title: 'title', slug: 'slug.current'},
+    select: {year: 'year'},
     resolve: (doc) => ({
       locations: [
-        {title: doc?.title || 'Gallery', href: `/events/gallery/${doc?.slug}`},
-        {title: 'Gallery of Events', href: '/events/gallery'},
+        {title: String(doc?.year ?? 2022), href: `/events/gallery/${doc?.year ?? 2022}`},
+        {title: 'Media gallery', href: '/events/gallery'},
       ],
     }),
   }),
